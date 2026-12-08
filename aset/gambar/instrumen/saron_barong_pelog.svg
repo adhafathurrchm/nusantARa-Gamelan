@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="1080" viewBox="0 0 1350 1080">
+  
+  <defs>
+    <linearGradient id="woodV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C0733D"/>
+      <stop offset="50%" stop-color="#8B471C"/>
+      <stop offset="100%" stop-color="#4D2309"/>
+    </linearGradient>
+    <linearGradient id="woodH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4D2309"/>
+      <stop offset="22%" stop-color="#C0733D"/>
+      <stop offset="50%" stop-color="#8B471C"/>
+      <stop offset="78%" stop-color="#C0733D"/>
+      <stop offset="100%" stop-color="#4D2309"/>
+    </linearGradient>
+    <linearGradient id="goldCarving" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5C0"/>
+      <stop offset="35%" stop-color="#F6C94E"/>
+      <stop offset="75%" stop-color="#C88D22"/>
+      <stop offset="100%" stop-color="#7B4D0D"/>
+    </linearGradient>
+    <radialGradient id="bronzePot" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFF6D1"/>
+      <stop offset="26%" stop-color="#E3B448"/>
+      <stop offset="68%" stop-color="#9D6A17"/>
+      <stop offset="100%" stop-color="#5C3907"/>
+    </radialGradient>
+    <radialGradient id="bronzeBoss" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#FFE082"/>
+      <stop offset="75%" stop-color="#9D6A17"/>
+      <stop offset="100%" stop-color="#5C3907"/>
+    </radialGradient>
+    <linearGradient id="bilahGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF6D1"/>
+      <stop offset="28%" stop-color="#E3B448"/>
+      <stop offset="72%" stop-color="#9D6A17"/>
+      <stop offset="100%" stop-color="#5C3907"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D93829"/>
+      <stop offset="50%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#D93829"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.35"/>
+    </filter>
+    <filter id="potShadow" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#09090B" flood-opacity="0.42"/>
+    </filter>
+    <filter id="medallionShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <pattern id="kawungTrim-saron-barung-pelog" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="4.5" fill="none" stroke="#FCD34D" stroke-width="1.2" opacity="0.45"/>
+      <circle cx="0" cy="0" r="4.5" fill="none" stroke="#FCD34D" stroke-width="1.2" opacity="0.45"/>
+      <circle cx="24" cy="0" r="4.5" fill="none" stroke="#FCD34D" stroke-width="1.2" opacity="0.45"/>
+      <circle cx="0" cy="24" r="4.5" fill="none" stroke="#FCD34D" stroke-width="1.2" opacity="0.45"/>
+      <circle cx="24" cy="24" r="4.5" fill="none" stroke="#FCD34D" stroke-width="1.2" opacity="0.45"/>
+    </pattern>
+  </defs>
+  
+      <g filter="url(#softShadow)">
+        <rect x="76.7" y="491.7" width="1220.9" height="225.0" rx="24" fill="url(#woodV)" stroke="#2C1204" stroke-width="3"/>
+        <rect x="126.7" y="509.7" width="1120.9" height="189.0" rx="14" fill="#2C1204" opacity="0.65"/>
+        <!-- Gulungan kayu kiri & kanan -->
+        <rect x="46.7" y="475.7" width="62" height="257.0" rx="28" fill="url(#woodH)" stroke="#2C1204" stroke-width="3"/>
+        <rect x="1265.6" y="475.7" width="62" height="257.0" rx="28" fill="url(#woodH)" stroke="#2C1204" stroke-width="3"/>
+        <rect x="60.7" y="495.7" width="34" height="217.0" rx="14" fill="url(#kawungTrim-sb-pelog)"/>
+        <rect x="1279.6" y="495.7" width="34" height="217.0" rx="14" fill="url(#kawungTrim-sb-pelog)"/>
+        <rect x="136.7" y="497.7" width="1100.9" height="8" rx="4" fill="url(#accentGrad)" opacity="0.8"/>
+      </g>
+    
+    <rect x="208.7" y="520.2" width="956.9" height="12" rx="6" fill="url(#accentGrad)" opacity="0.9"/>
+    <rect x="208.7" y="652.2" width="956.9" height="12" rx="6" fill="url(#accentGrad)" opacity="0.9"/>
+  <g>
+      <g filter="url(#potShadow)">
+        <!-- Ketebalan bawah bilah -->
+        <rect x="207.7" y="411.5" width="108.4" height="368.0" rx="10" fill="#5C3907"/>
+        <!-- Permukaan bilah perunggu -->
+        <rect x="207.7" y="403.5" width="108.4" height="368.0" rx="10" fill="url(#bilahGrad)" stroke="#5C3907" stroke-width="2.2"/>
+        <!-- Highlight bevel kiri & atas -->
+        <rect x="212.7" y="408.5" width="98.4" height="358.0" rx="7" fill="none" stroke="#FFFBEB" stroke-opacity="0.32" stroke-width="1.5"/>
+        <!-- Paku pasak kuningan atas & bawah -->
+        <circle cx="261.9" cy="439.5" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+        <circle cx="261.9" cy="735.5" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="261.9" cy="587.5" r="22.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="261.9" cy="587.5" r="20.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="261.9" y="595.6" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="23.0" fill="#1E293B">1</text>
+      
+    </g>
+  
+    
+      <g filter="url(#potShadow)">
+        <!-- Ketebalan bawah bilah -->
+        <rect x="331.9" y="400.1" width="90.8" height="376.9" rx="10" fill="#5C3907"/>
+        <!-- Permukaan bilah perunggu -->
+        <rect x="331.9" y="392.1" width="90.8" height="376.9" rx="10" fill="url(#bilahGrad)" stroke="#5C3907" stroke-width="2.2"/>
+        <!-- Highlight bevel kiri & atas -->
+        <rect x="336.9" y="397.1" width="80.8" height="366.9" rx="7" fill="none" stroke="#FFFBEB" stroke-opacity="0.32" stroke-width="1.5"/>
+        <!-- Paku pasak kuningan atas & bawah -->
+        <circle cx="377.3" cy="428.1" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+        <circle cx="377.3" cy="732.9" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="377.3" cy="580.5" r="22.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="377.3" cy="580.5" r="20.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="377.3" y="588.5" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="23.0" fill="#1E293B">2</text>
+      
+    </g>
+  
+    
+      <g filter="url(#potShadow)">
+        <!-- Ketebalan bawah bilah -->
+        <rect x="437.2" y="403.7" width="92.2" height="390.1" rx="10" fill="#5C3907"/>
+        <!-- Permukaan bilah perunggu -->
+        <rect x="437.2" y="395.7" width="92.2" height="390.1" rx="10" fill="url(#bilahGrad)" stroke="#5C3907" stroke-width="2.2"/>
+        <!-- Highlight bevel kiri & atas -->
+        <rect x="442.2" y="400.7" width="82.2" height="380.1" rx="7" fill="none" stroke="#FFFBEB" stroke-opacity="0.32" stroke-width="1.5"/>
+        <!-- Paku pasak kuningan atas & bawah -->
+        <circle cx="483.3" cy="431.7" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+        <circle cx="483.3" cy="749.8" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="483.3" cy="590.8" r="22.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="483.3" cy="590.8" r="20.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="483.3" y="598.8" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="23.0" fill="#1E293B">3</text>
+      
+    </g>
+  
+    
+      <g filter="url(#potShadow)">
+        <!-- Ketebalan bawah bilah -->
+        <rect x="551.9" y="422.7" width="93.5" height="351.0" rx="10" fill="#5C3907"/>
+        <!-- Permukaan bilah perunggu -->
+        <rect x="551.9" y="414.7" width="93.5" height="351.0" rx="10" fill="url(#bilahGrad)" stroke="#5C3907" stroke-width="2.2"/>
+        <!-- Highlight bevel kiri & atas -->
+        <rect x="556.9" y="419.7" width="83.5" height="341.0" rx="7" fill="none" stroke="#FFFBEB" stroke-opacity="0.32" stroke-width="1.5"/>
+        <!-- Paku pasak kuningan atas & bawah -->
+        <circle cx="598.7" cy="450.7" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+        <circle cx="598.7" cy="729.7" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="598.7" cy="590.2" r="22.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="598.7" cy="590.2" r="20.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="598.7" y="598.3" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="23.0" fill="#1E293B">4</text>
+      
+    </g>
+  
+    
+      <g filter="url(#potShadow)">
+        <!-- Ketebalan bawah bilah -->
+        <rect x="660.0" y="402.4" width="93.6" height="374.4" rx="10" fill="#5C3907"/>
+        <!-- Permukaan bilah perunggu -->
+        <rect x="660.0" y="394.4" width="93.6" height="374.4" rx="10" fill="url(#bilahGrad)" stroke="#5C3907" stroke-width="2.2"/>
+        <!-- Highlight bevel kiri & atas -->
+        <rect x="665.0" y="399.4" width="83.6" height="364.4" rx="7" fill="none" stroke="#FFFBEB" stroke-opacity="0.32" stroke-width="1.5"/>
+        <!-- Paku pasak kuningan atas & bawah -->
+        <circle cx="706.7" cy="430.4" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+        <circle cx="706.7" cy="732.8" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="706.7" cy="581.6" r="22.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="706.7" cy="581.6" r="20.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="706.7" y="589.6" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="23.0" fill="#1E293B">5</text>
+      
+    </g>
+  
+    
+      <g filter="url(#potShadow)">
+        <!-- Ketebalan bawah bilah -->
+        <rect x="769.3" y="417.9" width="85.5" height="369.2" rx="10" fill="#5C3907"/>
+        <!-- Permukaan bilah perunggu -->
+        <rect x="769.3" y="409.9" width="85.5" height="369.2" rx="10" fill="url(#bilahGrad)" stroke="#5C3907" stroke-width="2.2"/>
+        <!-- Highlight bevel kiri & atas -->
+        <rect x="774.3" y="414.9" width="75.5" height="359.2" rx="7" fill="none" stroke="#FFFBEB" stroke-opacity="0.32" stroke-width="1.5"/>
+        <!-- Paku pasak kuningan atas & bawah -->
+        <circle cx="812.0" cy="445.9" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+        <circle cx="812.0" cy="743.1" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="812.0" cy="594.5" r="22.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="812.0" cy="594.5" r="20.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="812.0" y="602.6" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="23.0" fill="#1E293B">6</text>
+      
+    </g>
+  
+    
+      <g filter="url(#potShadow)">
+        <!-- Ketebalan bawah bilah -->
+        <rect x="869.2" y="424.8" width="90.8" height="347.8" rx="10" fill="#5C3907"/>
+        <!-- Permukaan bilah perunggu -->
+        <rect x="869.2" y="416.8" width="90.8" height="347.8" rx="10" fill="url(#bilahGrad)" stroke="#5C3907" stroke-width="2.2"/>
+        <!-- Highlight bevel kiri & atas -->
+        <rect x="874.2" y="421.8" width="80.8" height="337.8" rx="7" fill="none" stroke="#FFFBEB" stroke-opacity="0.32" stroke-width="1.5"/>
+        <!-- Paku pasak kuningan atas & bawah -->
+        <circle cx="914.6" cy="452.8" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+        <circle cx="914.6" cy="728.7" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="914.6" cy="590.8" r="22.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="914.6" cy="590.8" r="20.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="914.6" y="598.8" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="23.0" fill="#1E293B">7</text>
+      
+    </g>
+  
+    
+      <g filter="url(#potShadow)">
+        <!-- Ketebalan bawah bilah -->
+        <rect x="971.8" y="448.2" width="92.2" height="339.0" rx="10" fill="#5C3907"/>
+        <!-- Permukaan bilah perunggu -->
+        <rect x="971.8" y="440.2" width="92.2" height="339.0" rx="10" fill="url(#bilahGrad)" stroke="#5C3907" stroke-width="2.2"/>
+        <!-- Highlight bevel kiri & atas -->
+        <rect x="976.8" y="445.2" width="82.2" height="329.0" rx="7" fill="none" stroke="#FFFBEB" stroke-opacity="0.32" stroke-width="1.5"/>
+        <!-- Paku pasak kuningan atas & bawah -->
+        <circle cx="1017.9" cy="476.2" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+        <circle cx="1017.9" cy="743.2" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="1017.9" cy="609.7" r="22.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="1017.9" cy="609.7" r="20.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="1017.9" y="619.5" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="23.0" fill="#1E293B">2</text>
+      <circle cx="1017.9" cy="596.8" r="2.6" fill="#1E293B"/>
+    </g>
+  
+    
+      <g filter="url(#potShadow)">
+        <!-- Ketebalan bawah bilah -->
+        <rect x="1071.7" y="444.3" width="94.9" height="336.0" rx="10" fill="#5C3907"/>
+        <!-- Permukaan bilah perunggu -->
+        <rect x="1071.7" y="436.3" width="94.9" height="336.0" rx="10" fill="url(#bilahGrad)" stroke="#5C3907" stroke-width="2.2"/>
+        <!-- Highlight bevel kiri & atas -->
+        <rect x="1076.7" y="441.3" width="84.9" height="326.0" rx="7" fill="none" stroke="#FFFBEB" stroke-opacity="0.32" stroke-width="1.5"/>
+        <!-- Paku pasak kuningan atas & bawah -->
+        <circle cx="1119.2" cy="472.3" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+        <circle cx="1119.2" cy="736.3" r="5.5" fill="url(#goldCarving)" stroke="#5C3907" stroke-width="1.5"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="1119.2" cy="604.3" r="22.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="1119.2" cy="604.3" r="20.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="1119.2" y="614.1" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="23.0" fill="#1E293B">3</text>
+      <circle cx="1119.2" cy="591.4" r="2.6" fill="#1E293B"/>
+    </g>
+  
+    </g>
+</svg>

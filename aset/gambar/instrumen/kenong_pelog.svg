@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="1080" viewBox="0 0 1350 1080">
+  
+  <defs>
+    <linearGradient id="woodV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C0733D"/>
+      <stop offset="50%" stop-color="#8B471C"/>
+      <stop offset="100%" stop-color="#4D2309"/>
+    </linearGradient>
+    <linearGradient id="woodH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4D2309"/>
+      <stop offset="22%" stop-color="#C0733D"/>
+      <stop offset="50%" stop-color="#8B471C"/>
+      <stop offset="78%" stop-color="#C0733D"/>
+      <stop offset="100%" stop-color="#4D2309"/>
+    </linearGradient>
+    <linearGradient id="goldCarving" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5C0"/>
+      <stop offset="35%" stop-color="#F6C94E"/>
+      <stop offset="75%" stop-color="#C88D22"/>
+      <stop offset="100%" stop-color="#7B4D0D"/>
+    </linearGradient>
+    <radialGradient id="bronzePot" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFF6D1"/>
+      <stop offset="26%" stop-color="#E3B448"/>
+      <stop offset="68%" stop-color="#9D6A17"/>
+      <stop offset="100%" stop-color="#5C3907"/>
+    </radialGradient>
+    <radialGradient id="bronzeBoss" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#FFE082"/>
+      <stop offset="75%" stop-color="#9D6A17"/>
+      <stop offset="100%" stop-color="#5C3907"/>
+    </radialGradient>
+    <linearGradient id="bilahGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF6D1"/>
+      <stop offset="28%" stop-color="#E3B448"/>
+      <stop offset="72%" stop-color="#9D6A17"/>
+      <stop offset="100%" stop-color="#5C3907"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D93829"/>
+      <stop offset="50%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#D93829"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.35"/>
+    </filter>
+    <filter id="potShadow" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#09090B" flood-opacity="0.42"/>
+    </filter>
+    <filter id="medallionShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <pattern id="kawungTrim-kenong-pelog" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="4.5" fill="none" stroke="#FCD34D" stroke-width="1.2" opacity="0.45"/>
+      <circle cx="0" cy="0" r="4.5" fill="none" stroke="#FCD34D" stroke-width="1.2" opacity="0.45"/>
+      <circle cx="24" cy="0" r="4.5" fill="none" stroke="#FCD34D" stroke-width="1.2" opacity="0.45"/>
+      <circle cx="0" cy="24" r="4.5" fill="none" stroke="#FCD34D" stroke-width="1.2" opacity="0.45"/>
+      <circle cx="24" cy="24" r="4.5" fill="none" stroke="#FCD34D" stroke-width="1.2" opacity="0.45"/>
+    </pattern>
+  </defs>
+  
+      <g filter="url(#softShadow)">
+        <rect x="156.1" y="391.2" width="252.1" height="508.3" rx="12" fill="#2C1204" opacity="0.28"/>
+        
+        <line x1="161.2" y1="652.4" x2="407.2" y2="898.4" stroke="#B91C1C" stroke-width="4" opacity="0.85"/>
+        <line x1="407.2" y1="652.4" x2="161.2" y2="898.4" stroke="#B91C1C" stroke-width="4" opacity="0.85"/>
+      
+        <line x1="157.1" y1="392.2" x2="403.1" y2="638.2" stroke="#B91C1C" stroke-width="4" opacity="0.85"/>
+        <line x1="403.1" y1="392.2" x2="157.1" y2="638.2" stroke="#B91C1C" stroke-width="4" opacity="0.85"/>
+      
+        <rect x="146.1" y="381.2" width="272.1" height="20" rx="8" fill="url(#woodV)" stroke="#2C1204" stroke-width="2"/>
+        <rect x="146.1" y="889.4" width="272.1" height="20" rx="8" fill="url(#woodV)" stroke="#2C1204" stroke-width="2"/>
+        <rect x="146.1" y="381.2" width="20" height="528.3" rx="8" fill="url(#woodH)" stroke="#2C1204" stroke-width="2"/>
+        <rect x="398.2" y="381.2" width="20" height="528.3" rx="8" fill="url(#woodH)" stroke="#2C1204" stroke-width="2"/>
+        <rect x="146.1" y="635.3" width="272.1" height="20" rx="6" fill="url(#woodV)" stroke="#2C1204" stroke-width="2"/>
+        <circle cx="156.1" cy="391.2" r="10" fill="url(#goldCarving)" stroke="#2C1204" stroke-width="1.8"/><circle cx="408.2" cy="391.2" r="10" fill="url(#goldCarving)" stroke="#2C1204" stroke-width="1.8"/><circle cx="156.1" cy="899.4" r="10" fill="url(#goldCarving)" stroke="#2C1204" stroke-width="1.8"/><circle cx="408.2" cy="899.4" r="10" fill="url(#goldCarving)" stroke="#2C1204" stroke-width="1.8"/>
+      </g>
+    
+      <g filter="url(#softShadow)">
+        <rect x="441.7" y="383.6" width="491.0" height="251.2" rx="12" fill="#2C1204" opacity="0.28"/>
+        
+        <line x1="442.7" y1="387.8" x2="688.7" y2="633.8" stroke="#B91C1C" stroke-width="4" opacity="0.85"/>
+        <line x1="688.7" y1="387.8" x2="442.7" y2="633.8" stroke="#B91C1C" stroke-width="4" opacity="0.85"/>
+      
+        <line x1="685.6" y1="384.6" x2="931.6" y2="630.6" stroke="#B91C1C" stroke-width="4" opacity="0.85"/>
+        <line x1="931.6" y1="384.6" x2="685.6" y2="630.6" stroke="#B91C1C" stroke-width="4" opacity="0.85"/>
+      
+        <rect x="431.7" y="373.6" width="511.0" height="20" rx="8" fill="url(#woodV)" stroke="#2C1204" stroke-width="2"/>
+        <rect x="431.7" y="624.8" width="511.0" height="20" rx="8" fill="url(#woodV)" stroke="#2C1204" stroke-width="2"/>
+        <rect x="431.7" y="373.6" width="20" height="271.2" rx="8" fill="url(#woodH)" stroke="#2C1204" stroke-width="2"/>
+        <rect x="922.6" y="373.6" width="20" height="271.2" rx="8" fill="url(#woodH)" stroke="#2C1204" stroke-width="2"/>
+        <rect x="677.2" y="373.6" width="20" height="271.2" rx="6" fill="url(#woodH)" stroke="#2C1204" stroke-width="2"/>
+        <circle cx="441.7" cy="383.6" r="10" fill="url(#goldCarving)" stroke="#2C1204" stroke-width="1.8"/><circle cx="932.6" cy="383.6" r="10" fill="url(#goldCarving)" stroke="#2C1204" stroke-width="1.8"/><circle cx="441.7" cy="634.8" r="10" fill="url(#goldCarving)" stroke="#2C1204" stroke-width="1.8"/><circle cx="932.6" cy="634.8" r="10" fill="url(#goldCarving)" stroke="#2C1204" stroke-width="1.8"/>
+      </g>
+    
+      <g filter="url(#softShadow)">
+        <rect x="964.8" y="385.2" width="249.3" height="520.7" rx="12" fill="#2C1204" opacity="0.28"/>
+        
+        <line x1="965.8" y1="658.9" x2="1211.8" y2="904.9" stroke="#B91C1C" stroke-width="4" opacity="0.85"/>
+        <line x1="1211.8" y1="658.9" x2="965.8" y2="904.9" stroke="#B91C1C" stroke-width="4" opacity="0.85"/>
+      
+        <line x1="967.1" y1="386.2" x2="1213.1" y2="632.2" stroke="#B91C1C" stroke-width="4" opacity="0.85"/>
+        <line x1="1213.1" y1="386.2" x2="967.1" y2="632.2" stroke="#B91C1C" stroke-width="4" opacity="0.85"/>
+      
+        <rect x="954.8" y="375.2" width="269.3" height="20" rx="8" fill="url(#woodV)" stroke="#2C1204" stroke-width="2"/>
+        <rect x="954.8" y="895.9" width="269.3" height="20" rx="8" fill="url(#woodV)" stroke="#2C1204" stroke-width="2"/>
+        <rect x="954.8" y="375.2" width="20" height="540.7" rx="8" fill="url(#woodH)" stroke="#2C1204" stroke-width="2"/>
+        <rect x="1204.1" y="375.2" width="20" height="540.7" rx="8" fill="url(#woodH)" stroke="#2C1204" stroke-width="2"/>
+        <rect x="954.8" y="635.6" width="269.3" height="20" rx="6" fill="url(#woodV)" stroke="#2C1204" stroke-width="2"/>
+        <circle cx="964.8" cy="385.2" r="10" fill="url(#goldCarving)" stroke="#2C1204" stroke-width="1.8"/><circle cx="1214.1" cy="385.2" r="10" fill="url(#goldCarving)" stroke="#2C1204" stroke-width="1.8"/><circle cx="964.8" cy="905.9" r="10" fill="url(#goldCarving)" stroke="#2C1204" stroke-width="1.8"/><circle cx="1214.1" cy="905.9" r="10" fill="url(#goldCarving)" stroke="#2C1204" stroke-width="1.8"/>
+      </g>
+    
+      <g filter="url(#softShadow)">
+        <rect x="625.3" y="657.7" width="291.8" height="148.0" rx="12" fill="#2C1204" opacity="0.28"/>
+        
+        <line x1="767.1" y1="655.7" x2="919.1" y2="807.7" stroke="#B91C1C" stroke-width="4" opacity="0.85"/>
+        <line x1="919.1" y1="655.7" x2="767.1" y2="807.7" stroke="#B91C1C" stroke-width="4" opacity="0.85"/>
+      
+        <line x1="623.3" y1="655.7" x2="775.3" y2="807.7" stroke="#B91C1C" stroke-width="4" opacity="0.85"/>
+        <line x1="775.3" y1="655.7" x2="623.3" y2="807.7" stroke="#B91C1C" stroke-width="4" opacity="0.85"/>
+      
+        <rect x="615.3" y="647.7" width="311.8" height="14" rx="8" fill="url(#woodV)" stroke="#2C1204" stroke-width="2"/>
+        <rect x="615.3" y="801.7" width="311.8" height="14" rx="8" fill="url(#woodV)" stroke="#2C1204" stroke-width="2"/>
+        <rect x="615.3" y="647.7" width="14" height="168.0" rx="8" fill="url(#woodH)" stroke="#2C1204" stroke-width="2"/>
+        <rect x="913.1" y="647.7" width="14" height="168.0" rx="8" fill="url(#woodH)" stroke="#2C1204" stroke-width="2"/>
+        <rect x="764.2" y="647.7" width="14" height="168.0" rx="6" fill="url(#woodH)" stroke="#2C1204" stroke-width="2"/>
+        <circle cx="622.3" cy="654.7" r="7" fill="url(#goldCarving)" stroke="#2C1204" stroke-width="1.8"/><circle cx="920.1" cy="654.7" r="7" fill="url(#goldCarving)" stroke="#2C1204" stroke-width="1.8"/><circle cx="622.3" cy="808.7" r="7" fill="url(#goldCarving)" stroke="#2C1204" stroke-width="1.8"/><circle cx="920.1" cy="808.7" r="7" fill="url(#goldCarving)" stroke="#2C1204" stroke-width="1.8"/>
+      </g>
+    <g>
+      <g filter="url(#potShadow)">
+        <circle cx="843.1" cy="731.7" r="66" fill="url(#bronzePot)" stroke="#5C3907" stroke-width="3"/>
+        <circle cx="843.1" cy="731.7" r="52.8" fill="none" stroke="#FFFBEB" stroke-opacity="0.28" stroke-width="2"/>
+        <circle cx="843.1" cy="731.7" r="35.6" fill="none" stroke="#5C3907" stroke-opacity="0.42" stroke-width="2"/>
+        <circle cx="843.1" cy="731.7" r="16.5" fill="url(#bronzeBoss)" stroke="#5C3907" stroke-width="2"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="843.1" cy="731.7" r="20.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="843.1" cy="731.7" r="18.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="843.1" y="738.9" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="20.7" fill="#1E293B">-</text>
+      
+    </g>
+  
+    
+      <g filter="url(#potShadow)">
+        <circle cx="1088.8" cy="781.9" r="108" fill="url(#bronzePot)" stroke="#5C3907" stroke-width="3"/>
+        <circle cx="1088.8" cy="781.9" r="86.4" fill="none" stroke="#FFFBEB" stroke-opacity="0.28" stroke-width="2"/>
+        <circle cx="1088.8" cy="781.9" r="58.3" fill="none" stroke="#5C3907" stroke-opacity="0.42" stroke-width="2"/>
+        <circle cx="1088.8" cy="781.9" r="27.0" fill="url(#bronzeBoss)" stroke="#5C3907" stroke-width="2"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="1088.8" cy="781.9" r="26.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="1088.8" cy="781.9" r="24.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="1088.8" y="791.6" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="27.6" fill="#1E293B">1</text>
+      
+    </g>
+  
+    
+      <g filter="url(#potShadow)">
+        <circle cx="284.2" cy="775.4" r="108" fill="url(#bronzePot)" stroke="#5C3907" stroke-width="3"/>
+        <circle cx="284.2" cy="775.4" r="86.4" fill="none" stroke="#FFFBEB" stroke-opacity="0.28" stroke-width="2"/>
+        <circle cx="284.2" cy="775.4" r="58.3" fill="none" stroke="#5C3907" stroke-opacity="0.42" stroke-width="2"/>
+        <circle cx="284.2" cy="775.4" r="27.0" fill="url(#bronzeBoss)" stroke="#5C3907" stroke-width="2"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="284.2" cy="775.4" r="26.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="284.2" cy="775.4" r="24.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="284.2" y="785.1" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="27.6" fill="#1E293B">2</text>
+      
+    </g>
+  
+    
+      <g filter="url(#potShadow)">
+        <circle cx="280.1" cy="515.2" r="108" fill="url(#bronzePot)" stroke="#5C3907" stroke-width="3"/>
+        <circle cx="280.1" cy="515.2" r="86.4" fill="none" stroke="#FFFBEB" stroke-opacity="0.28" stroke-width="2"/>
+        <circle cx="280.1" cy="515.2" r="58.3" fill="none" stroke="#5C3907" stroke-opacity="0.42" stroke-width="2"/>
+        <circle cx="280.1" cy="515.2" r="27.0" fill="url(#bronzeBoss)" stroke="#5C3907" stroke-width="2"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="280.1" cy="515.2" r="26.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="280.1" cy="515.2" r="24.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="280.1" y="524.8" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="27.6" fill="#1E293B">3</text>
+      
+    </g>
+  
+    
+      <g filter="url(#potShadow)">
+        <circle cx="565.7" cy="510.8" r="108" fill="url(#bronzePot)" stroke="#5C3907" stroke-width="3"/>
+        <circle cx="565.7" cy="510.8" r="86.4" fill="none" stroke="#FFFBEB" stroke-opacity="0.28" stroke-width="2"/>
+        <circle cx="565.7" cy="510.8" r="58.3" fill="none" stroke="#5C3907" stroke-opacity="0.42" stroke-width="2"/>
+        <circle cx="565.7" cy="510.8" r="27.0" fill="url(#bronzeBoss)" stroke="#5C3907" stroke-width="2"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="565.7" cy="510.8" r="26.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="565.7" cy="510.8" r="24.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="565.7" y="520.5" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="27.6" fill="#1E293B">5</text>
+      
+    </g>
+  
+    
+      <g filter="url(#potShadow)">
+        <circle cx="808.6" cy="507.6" r="108" fill="url(#bronzePot)" stroke="#5C3907" stroke-width="3"/>
+        <circle cx="808.6" cy="507.6" r="86.4" fill="none" stroke="#FFFBEB" stroke-opacity="0.28" stroke-width="2"/>
+        <circle cx="808.6" cy="507.6" r="58.3" fill="none" stroke="#5C3907" stroke-opacity="0.42" stroke-width="2"/>
+        <circle cx="808.6" cy="507.6" r="27.0" fill="url(#bronzeBoss)" stroke="#5C3907" stroke-width="2"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="808.6" cy="507.6" r="26.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="808.6" cy="507.6" r="24.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="808.6" y="517.3" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="27.6" fill="#1E293B">6</text>
+      
+    </g>
+  
+    
+      <g filter="url(#potShadow)">
+        <circle cx="1090.1" cy="509.2" r="108" fill="url(#bronzePot)" stroke="#5C3907" stroke-width="3"/>
+        <circle cx="1090.1" cy="509.2" r="86.4" fill="none" stroke="#FFFBEB" stroke-opacity="0.28" stroke-width="2"/>
+        <circle cx="1090.1" cy="509.2" r="58.3" fill="none" stroke="#5C3907" stroke-opacity="0.42" stroke-width="2"/>
+        <circle cx="1090.1" cy="509.2" r="27.0" fill="url(#bronzeBoss)" stroke="#5C3907" stroke-width="2"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="1090.1" cy="509.2" r="26.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="1090.1" cy="509.2" r="24.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="1090.1" y="518.9" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="27.6" fill="#1E293B">7</text>
+      
+    </g>
+  
+    
+      <g filter="url(#potShadow)">
+        <circle cx="699.3" cy="731.7" r="66" fill="url(#bronzePot)" stroke="#5C3907" stroke-width="3"/>
+        <circle cx="699.3" cy="731.7" r="52.8" fill="none" stroke="#FFFBEB" stroke-opacity="0.28" stroke-width="2"/>
+        <circle cx="699.3" cy="731.7" r="35.6" fill="none" stroke="#5C3907" stroke-opacity="0.42" stroke-width="2"/>
+        <circle cx="699.3" cy="731.7" r="16.5" fill="url(#bronzeBoss)" stroke="#5C3907" stroke-width="2"/>
+      </g>
+      
+    <g filter="url(#medallionShadow)">
+      <circle cx="699.3" cy="731.7" r="20.5" fill="#E11D48" opacity="0.92"/>
+      <circle cx="699.3" cy="731.7" r="18.0" fill="#FFFDF8" stroke="#FDE68A" stroke-width="1.8"/>
+      <text x="699.3" y="738.9" text-anchor="middle" font-family="'Quicksand', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="20.7" fill="#1E293B">+</text>
+      
+    </g>
+  
+    </g>
+</svg>

@@ -1,0 +1,16 @@
+# Unrelated template folder
+JAWAA/
+
+# Vendored third-party bundles
+aset/mediapipe/
+aset/mindar/
+aset/three/
+
+# Musical note audio samples & binary/visual assets
+aset/audio/
+aset/gambar/
+aset/marker/
+aset/visual/
+favicon.png
+reference.mp4
+referencee.gif

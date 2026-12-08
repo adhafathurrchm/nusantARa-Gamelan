@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>NusantARa - Tabuh Gamelan Jawa Lewat Gerak Tangan</title>
+    <meta name="description"
+        content="Arahkan kamera ke kartu gamelan, lalu bunyikan nadanya dengan menahan ujung telunjuk di udara langsung dari browser.">
+    <meta name="theme-color" content="#7A2E12">
+    <link rel="icon" type="image/png" href="./favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main id="wadah-aplikasi">
+
+        <!-- ==================================================================
+             MODE AR - panggung Operate di atas video kamera.
+             HUD tetap kaca gading karena isi kamera tidak bisa diprediksi.
+             ================================================================== -->
+        <div id="wadah-ar" class="layar-penuh sembunyi" style="background-color: #2C1A12;">
+            <video id="videoKamera" autoplay playsinline muted
+                class="absolute inset-0 w-full h-full object-cover z-0"></video>
+
+            <div class="absolute inset-0 pointer-events-none z-[4] vignette-ar"></div>
+
+            <div id="wadah-overlay-instrumen" class="absolute inset-0 pointer-events-none z-[5] overflow-hidden">
+                <!-- src diisi js/app.js saat kartu dikenali. Placeholder transparan
+                     dipakai agar tidak ada permintaan ke URL halaman sebelum itu. -->
+                <img id="overlay-instrumen" alt="Instrumen gamelan yang sedang aktif"
+                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3C/svg%3E"
+                    class="absolute max-w-none sembunyi" style="transform-origin: center center;">
+            </div>
+
+            <canvas id="canvasUI" class="absolute inset-0 w-full h-full z-10"></canvas>
+
+            <div class="absolute inset-0 pointer-events-none z-20 flex flex-col justify-between p-3 sm:p-4 md:p-6 gap-2 aman-atas aman-bawah">
+
+                <!-- Baris kontrol atas + pita panduan lagu -->
+                <div class="w-full flex flex-col gap-2.5 shrink-0">
+                    <div class="flex justify-between items-start w-full gap-2">
+                        <!-- Netral, bukan merah: kembali ke beranda bukan tindakan
+                             berbahaya, dan merah di sistem ini menyandikan laras. -->
+                        <button id="tombol-kembali-ar" type="button" aria-label="Kembali ke beranda"
+                            class="pointer-events-auto tombol-taktil bg-tinta hover:bg-sogan-900 border-2 border-kuningan-200/70 border-b-black/55 text-gading rounded-kontrol min-w-[44px] min-h-[44px] p-2.5 shadow-duduk shrink-0 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                            </svg>
+                        </button>
+
+                        <div class="flex flex-col items-end gap-2">
+                            <div class="pointer-events-auto kaca-ar flex items-center rounded-kontrol p-1 shrink-0" role="group" aria-label="Mode pemilihan instrumen">
+                                <button id="tombol-mode-auto" type="button" aria-pressed="true"
+                                    class="min-h-[44px] px-3.5 py-2 rounded-[8px] text-xs md:text-sm font-bold transition-colors bg-tembaga-800 text-gading">Auto (Pindai)</button>
+                                <button id="tombol-mode-manual" type="button" aria-pressed="false"
+                                    class="min-h-[44px] px-3.5 py-2 rounded-[8px] text-xs md:text-sm font-bold transition-colors text-tinta hover:bg-tembaga-100">Manual</button>
+                            </div>
+
+                            <!-- Status: setiap titik warna didampingi label teks -->
+                            <div class="pointer-events-auto kaca-ar rounded-kontrol px-3 py-1.5 flex items-center gap-2.5 sm:gap-3 shrink-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 bg-slendro-700 rounded-full shrink-0" aria-hidden="true"></span>
+                                    <svg class="w-4 h-4 text-sogan-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                        <circle cx="12" cy="13" r="3" stroke-width="2"></circle>
+                                    </svg>
+                                    <span class="text-xs font-bold text-tinta">Kamera</span>
+                                </div>
+                                <div class="w-px h-4 bg-tembaga-800/20" aria-hidden="true"></div>
+                                <div class="flex items-center gap-1.5">
+                                    <span id="indikator-kartu" class="w-2.5 h-2.5 bg-kuningan-500 rounded-full shrink-0" aria-hidden="true"></span>
+                                    <svg class="w-4 h-4 text-sogan-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <rect x="4" y="4" width="16" height="16" rx="2" stroke-width="2"></rect>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9h8M8 13h5"></path>
+                                    </svg>
+                                    <span id="label-status-kartu" class="text-xs font-bold text-tinta">Mencari kartu</span>
+                                </div>
+                                <div class="w-px h-4 bg-tembaga-800/20" aria-hidden="true"></div>
+                                <div class="flex items-center gap-1.5">
+                                    <span id="indikator-tangan" class="w-2.5 h-2.5 bg-pasir-400 rounded-full shrink-0" aria-hidden="true"></span>
+                                    <svg class="w-4 h-4 text-sogan-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"></path>
+                                    </svg>
+                                    <span id="label-status-tangan" class="text-xs font-bold text-tinta">Tangan</span>
+                                </div>
+                            </div>
+
+                            <div id="peringatan-pelacak" role="status" aria-live="polite"
+                                class="hidden pointer-events-auto bg-pelog-700 text-white rounded-kontrol px-3.5 py-2 text-xs font-bold shadow-duduk border border-white/40 max-w-xs">
+                                Pelacak tangan gagal dimuat. Periksa koneksi lalu muat ulang halaman.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pita panduan lagu (Wait Mode notasi Kepatihan) -->
+                    <div id="pita-lagu"
+                        class="sembunyi pointer-events-auto mx-auto w-full max-w-xl kaca-ar rounded-kartu px-3.5 py-2.5 md:px-5 md:py-3 z-[25]">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-7 h-7 rounded-[8px] bg-kuningan-200 border border-kuningan-400 text-tembaga-800 flex items-center justify-center shrink-0" aria-hidden="true">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 19V6l12-2v13M9 19a2 2 0 11-4 0 2 2 0 014 0zm12-2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                    </svg>
+                                </span>
+                                <h3 id="judul-lagu-aktif" class="font-display font-semibold text-tinta text-sm md:text-base truncate">Lagu Gamelan</h3>
+                                <span id="badge-laras-lagu" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-pelog-100 text-pelog-800 shrink-0">Pelog</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span id="progres-lagu" class="text-xs font-bold text-sogan-800 mr-0.5 angka-tabular" aria-live="polite">0/0</span>
+                                <button id="tombol-ulang-lagu" type="button" aria-label="Ulangi lagu dari awal" title="Ulangi lagu"
+                                    class="w-11 h-11 rounded-kontrol bg-tembaga-100 hover:bg-tembaga-200 text-tembaga-800 flex items-center justify-center transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h5M20 12a8 8 0 11-2.34-5.66L20 9"></path>
+                                    </svg>
+                                </button>
+                                <button id="tombol-keluar-lagu" type="button" aria-label="Keluar dari mode lagu" title="Tutup lagu"
+                                    class="w-11 h-11 rounded-kontrol bg-pasir-200 hover:bg-pasir-300 text-sogan-800 flex items-center justify-center transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="w-full h-2 bg-pasir-200 rounded-full overflow-hidden mb-2" role="presentation">
+                            <div id="bar-progres-lagu" class="h-full bg-tembaga-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                        </div>
+
+                        <div id="daftar-chip-notasi" class="flex flex-wrap items-center justify-center gap-1.5 md:gap-2 mb-1.5"></div>
+                        <p id="lirik-frasa-aktif" class="text-center text-xs md:text-sm font-bold text-sogan-700 italic truncate"></p>
+
+                        <div id="banner-selesai-lagu" class="hidden flex flex-col sm:flex-row items-center justify-between gap-3 py-1">
+                            <div class="flex items-center gap-3 text-center sm:text-left">
+                                <img src="./aset/gambar/maskot_sorak.webp" alt="" aria-hidden="true"
+                                    class="w-14 h-14 object-contain shrink-0">
+                                <div>
+                                    <p class="font-display font-semibold text-tembaga-800 text-sm md:text-base">Hebat, lagunya selesai!</p>
+                                    <p class="text-xs font-semibold text-sogan-700">Kamu mengikuti semua nadanya sampai habis.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button id="tombol-main-lagi" type="button"
+                                    class="tombol-taktil min-h-[44px] px-4 py-2 rounded-kontrol bg-tembaga-700 hover:bg-tembaga-800 border-b-tembaga-900 text-gading font-bold text-xs md:text-sm">Main lagi</button>
+                                <button id="tombol-lagu-lain" type="button"
+                                    class="tombol-taktil min-h-[44px] px-4 py-2 rounded-kontrol bg-kuningan-400 hover:bg-kuningan-300 border-b-kuningan-600 text-tinta font-bold text-xs md:text-sm">Lagu lain</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pemandu pemindaian kartu: cakram pencon + kurung kuningan -->
+                <div class="flex-1 flex flex-col items-center justify-center pointer-events-none min-h-0">
+                    <div id="kotak-pemandu"
+                        class="kurung-kuningan relative aspect-square h-[34vh] max-h-[15rem] md:max-h-[18.5rem] rounded-panggung kaca-gelap-ar flex flex-col items-center justify-center p-5">
+                        <span class="kurung-bawah" aria-hidden="true"></span>
+                        <img src="./aset/gambar/maskot_kartu.webp" alt="" aria-hidden="true"
+                            class="aspect-square h-[16vh] max-h-[6.75rem] md:max-h-[8rem] object-contain mb-2 drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]">
+                        <p class="font-display text-gading text-base md:text-lg font-semibold text-center px-3 leading-snug">
+                            Arahkan ke kartu gamelan</p>
+                        <p class="text-kuningan-300 text-xs font-semibold text-center mt-0.5">Belum punya kartu? Pilih mode Manual di atas</p>
+                    </div>
+                </div>
+
+                <!-- Dock bawah -->
+                <div class="w-full flex justify-center pb-1 md:pb-2 shrink-0">
+                    <div id="panduan-ar-pill"
+                        class="kaca-ar rounded-kartu px-5 py-3 border-b-4 border-b-kuningan-400 pointer-events-auto flex items-center gap-2.5">
+                        <svg class="w-5 h-5 text-tembaga-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"></path>
+                        </svg>
+                        <p id="panduan-ar" class="text-tinta font-bold text-sm md:text-base" role="status" aria-live="polite">Ayo cari kartu gamelanmu!</p>
+                    </div>
+
+                    <div id="dock-instrumen-aktif"
+                        class="hidden kaca-ar rounded-kartu px-3 py-2 md:px-4 md:py-2.5 border-b-4 border-b-kuningan-400 pointer-events-auto flex flex-wrap items-center justify-center gap-2 md:gap-3">
+                        <div class="flex items-center gap-2 px-2">
+                            <span class="w-2.5 h-2.5 bg-slendro-700 rounded-full shrink-0" aria-hidden="true"></span>
+                            <span id="nama-instrumen-dock" class="font-display text-tinta font-semibold text-sm md:text-base">Instrumen</span>
+                        </div>
+                        <button id="tombol-ganti-laras-cepat" type="button"
+                            class="min-h-[44px] px-3.5 py-2 rounded-kontrol text-xs md:text-sm font-bold transition-colors bg-pelog-100 hover:bg-pelog-50 text-pelog-800 flex items-center gap-1.5">
+                            Pelog
+                        </button>
+                        <button id="tombol-buka-lagu" type="button"
+                            class="tombol-taktil min-h-[44px] px-4 py-2 rounded-kontrol text-xs md:text-sm font-bold bg-kuningan-400 hover:bg-kuningan-300 text-tinta border-b-kuningan-600 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 19V6l12-2v13M9 19a2 2 0 11-4 0 2 2 0 014 0zm12-2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <span>Pilih lagu</span>
+                        </button>
+                        <span class="hidden lg:inline-flex items-center px-3 py-1.5 rounded-kontrol text-xs font-bold bg-pasir-100 text-sogan-800">Tunjuk dan tahan 0,5 detik untuk memukul</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================================================================
+             BERANDA - Dunia Pendopo Malam & Gapura Jawa (Adaptasi JAWAA).
+             Kanvas 2.5D berjalan kontinyu di belakang 5 bab transparan dengan
+             scrim editorial, bilah panggung bawah berganti per bab, dan rel
+             garis horizontal tipis ala JAWAA.
+             ================================================================== -->
+        <div id="layar-mulai"
+            class="layar-penuh layar-beranda-gulir font-quicksand text-gading overflow-y-auto overflow-x-hidden relative">
+
+            <canvas id="kanvas-dunia-jawa" class="kanvas-dunia-jawa" aria-hidden="true"></canvas>
+
+            <!-- Lapisan panggung bawah berganti per bab aktif (senja terakota & aksen emas tajam) -->
+            <div id="fg-panggung-jawa" class="fg-panggung-jawa" aria-hidden="true">
+                <div class="fg-lapis fg-lapis-aktif" data-fg-bab="0">
+                    <svg class="fg-svg fg-svg-kiri" viewBox="0 0 420 180" fill="none">
+                        <path d="M0 180 L0 118 L120 118 L138 96 L270 96 L288 124 L420 124 L420 180 Z" fill="#3A1408" fill-opacity="0.88"></path>
+                        <path d="M0 118 L120 118 L138 96 L270 96 L288 124 L420 124" stroke="#FBD87A" stroke-opacity="0.44" stroke-width="1.8"></path>
+                    </svg>
+                    <svg class="fg-svg fg-svg-kanan" viewBox="0 0 360 180" fill="none">
+                        <path d="M0 180 L0 132 L140 132 L168 104 L360 104 L360 180 Z" fill="#3A1408" fill-opacity="0.86"></path>
+                        <path d="M0 132 L140 132 L168 104 L360 104" stroke="#FBD87A" stroke-opacity="0.35" stroke-width="1.5"></path>
+                    </svg>
+                </div>
+                <div class="fg-lapis" data-fg-bab="1">
+                    <svg class="fg-svg fg-svg-kiri" viewBox="0 0 380 180" fill="none">
+                        <circle cx="140" cy="180" r="148" fill="#3A1408" fill-opacity="0.82" stroke="#FBD87A" stroke-opacity="0.38" stroke-width="1.8"></circle>
+                        <circle cx="140" cy="180" r="96" stroke="#FFE9A8" stroke-opacity="0.28" stroke-width="1.2"></circle>
+                    </svg>
+                </div>
+                <div class="fg-lapis" data-fg-bab="2">
+                    <svg class="fg-svg fg-svg-kanan" viewBox="0 0 420 180" fill="none">
+                        <path d="M30 180 L110 88 L210 122 L320 68 L420 140 L420 180 Z" fill="#3A1408" fill-opacity="0.84"></path>
+                        <path d="M30 180 L110 88 L210 122 L320 68 L420 140" stroke="#FBD87A" stroke-opacity="0.34" stroke-width="1.5"></path>
+                    </svg>
+                </div>
+                <div class="fg-lapis" data-fg-bab="3">
+                    <svg class="fg-svg fg-svg-penuh" viewBox="0 0 1200 160" preserveAspectRatio="none" fill="none">
+                        <path d="M0 160 L0 108 Q260 66 560 110 T1200 88 L1200 160 Z" fill="#3A1408" fill-opacity="0.85"></path>
+                        <path d="M0 108 Q260 66 560 110 T1200 88" stroke="#FBD87A" stroke-opacity="0.36" stroke-width="1.6"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <div id="vignette-beranda" class="vignette-beranda" aria-hidden="true"></div>
+            <div id="grain-beranda" class="grain-beranda" aria-hidden="true"></div>
+            <div id="kursor-beranda" class="kursor-beranda" aria-hidden="true"></div>
+
+            <!-- BAB 1: GAPURA BERANDA -->
+            <section id="bab-gerbang" data-bab="0" class="bab-cerita bab-gerbang bab-terlihat">
+                <div class="wadah-bab w-full min-h-full flex flex-col mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 py-4 sm:py-5 aman-atas">
+
+                    <!-- Header glassmorphism mengambang: logo real NusantARa di kiri, titik tiga tanpa outline di kanan -->
+                    <header class="header-beranda-kaca w-full shrink-0">
+                        <div class="w-full kaca-nav-beranda rounded-full px-3 sm:px-4 py-2 flex items-center justify-between gap-3">
+                            <a href="#bab-gerbang" class="fokus-bulat flex items-center gap-2.5 pl-1">
+                                <img src="./aset/gambar/logo_utama.webp" alt="Logo NusantARa"
+                                    class="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0">
+                                <span class="font-display font-semibold text-lg sm:text-xl text-gading tracking-tight">NusantARa</span>
+                            </a>
+
+                            <button id="tombol-menu-utama" type="button" aria-expanded="false" aria-controls="panel-nav-utama"
+                                aria-label="Buka menu navigasi"
+                                class="fokus-bulat min-w-[44px] min-h-[44px] rounded-full bg-transparent hover:bg-white/10 border-0 flex items-center justify-center text-gading transition-colors shrink-0">
+                                <svg id="ikon-menu-buka" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="5.5" r="2"></circle>
+                                    <circle cx="12" cy="12" r="2"></circle>
+                                    <circle cx="12" cy="18.5" r="2"></circle>
+                                </svg>
+                                <svg id="ikon-menu-tutup" class="hidden w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div id="panel-nav-utama" class="hidden absolute right-0 top-full mt-2 w-44 kaca-nav-beranda rounded-kartu p-1.5 z-50">
+                            <nav aria-label="Menu utama NusantARa" class="flex flex-col gap-0.5">
+                                <button id="nav-sejarah" type="button"
+                                    class="fokus-bulat min-h-[44px] px-4 py-2 rounded-kontrol text-sm font-bold text-gading text-left hover:bg-white/15 transition-colors">
+                                    Sejarah
+                                </button>
+                                <button id="nav-main-ar" type="button"
+                                    class="fokus-bulat min-h-[44px] px-4 py-2 rounded-kontrol text-sm font-bold text-gading text-left hover:bg-white/15 transition-colors">
+                                    Main AR
+                                </button>
+                                <button id="nav-cara-bermain" type="button"
+                                    class="fokus-bulat min-h-[44px] px-4 py-2 rounded-kontrol text-sm font-bold text-gading text-left hover:bg-white/15 transition-colors">
+                                    Cara Bermain
+                                </button>
+                            </nav>
+                        </div>
+                    </header>
+
+                    <!-- Panggung hero -->
+                    <div class="panggung-hero my-auto py-4 lg:py-2">
+                        <div class="hero-judul flex flex-col items-center lg:items-start text-center lg:text-left">
+                            <p class="eyebrow-beranda text-kuningan-200 text-sm font-bold mb-3 inline-flex items-center gap-2.5">
+                                <span class="titik-menyala" aria-hidden="true"></span>
+                                <span>Sugeng Rawuh</span>
+                            </p>
+                            <h1 class="font-display text-display-xl font-bold text-gading">
+                                Mainkan gamelan<br>dengan gerak tangan
+                            </h1>
+                        </div>
+
+                        <div class="hero-aksi items-center lg:items-start text-center lg:text-left">
+                            <p class="blok-ringkas text-tembaga-100 text-base font-medium leading-relaxed max-w-lg mb-5 lg:mb-6">
+                                Arahkan kamera ke kartu gamelan, lalu tahan ujung telunjuk di udara selama setengah
+                                detik untuk membunyikan nadanya.
+                            </p>
+
+                            <div class="blok-tombol flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 w-full sm:w-auto">
+                                <button id="tombol-mulai" type="button"
+                                    class="fokus-bulat tombol-taktil min-h-[52px] px-7 py-3 rounded-full bg-tinta hover:bg-sogan-900 border-b-black/55 text-gading font-bold text-base shadow-mengambang inline-flex items-center justify-center gap-2.5">
+                                    <svg class="w-5 h-5 text-kuningan-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                                            d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>Mulai Bermain</span>
+                                </button>
+
+                                <button id="tombol-sejarah" type="button"
+                                    class="fokus-bulat tombol-taktil min-h-[52px] px-6 py-3 rounded-full bg-kuningan-400 hover:bg-kuningan-300 border-b-kuningan-600 text-tinta font-bold text-base shadow-duduk inline-flex items-center justify-center gap-2">
+                                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                    </svg>
+                                    <span>Pelajari Sejarahnya</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Maskot berdiri bebas tanpa kartu pratinjau -->
+                        <div class="hero-maskot flex flex-col items-center justify-center">
+                            <div class="relative flex flex-col items-center w-full">
+                                <div aria-hidden="true"
+                                    class="cakram-pencon absolute left-1/2 -translate-x-1/2 bottom-[4%] w-[20rem] h-[20rem] sm:w-[25rem] sm:h-[25rem] lg:w-[28rem] lg:h-[28rem] rounded-full pointer-events-none"></div>
+                                <div aria-hidden="true"
+                                    class="cincin-pencon absolute left-1/2 -translate-x-1/2 bottom-[7%] w-[13rem] h-[13rem] sm:w-[16.5rem] sm:h-[16.5rem] lg:w-[19rem] lg:h-[19rem] rounded-full pointer-events-none"></div>
+
+                                <div class="bg-gading border border-pasir-300 shadow-mengambang rounded-kartu px-4 py-2.5 mb-1 relative z-20 max-w-[290px]">
+                                    <p id="balon-maskot-beranda" class="text-center text-tinta font-bold text-sm leading-snug">
+                                        Sugeng rawuh! Yuk pegang tabuh dan coba bunyikan gamelan bareng aku.
+                                    </p>
+                                </div>
+
+                                <div class="relative z-10 flex flex-col items-center">
+                                    <img id="gambar-maskot-beranda" src="./aset/gambar/maskot_tabuh.webp"
+                                        alt="Maskot NusantARa memegang tabuh gamelan"
+                                        class="w-52 h-52 sm:w-72 sm:h-72 lg:w-[24rem] lg:h-[24rem] object-contain drop-shadow-[0_22px_32px_rgba(14,9,6,0.55)]">
+                                    <span aria-hidden="true" class="alas-maskot w-40 sm:w-52 lg:w-72 h-5 rounded-full -mt-4"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAB 2: MENGENAL LARAS (AUDIO INTERAKTIF) -->
+            <section id="bab-laras" data-bab="1" class="bab-cerita bab-scrim-kiri">
+                <div class="wadah-bab wadah-cerita">
+                    <div class="kepala-bab">
+                        <h2 class="font-display text-display-md font-bold text-gading mb-3">Beda rasa Pelog dan Slendro</h2>
+                        <p class="text-tembaga-100 text-base font-medium leading-relaxed">
+                            Gamelan Jawa memakai dua sistem tangga nada yang disebut laras. Ketuk tiap angka notasi di bawah untuk mendengar bunyi asli Saron Barung.
+                        </p>
+                    </div>
+
+                    <div class="grid-laras">
+                        <article class="panel-laras rounded-panggung p-6 flex flex-col justify-between gap-5">
+                            <div>
+                                <div class="flex items-center justify-between gap-3 mb-4">
+                                    <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-slendro-700 text-gading">Slendro</span>
+                                    <button type="button" data-putar-laras="slendro" aria-pressed="false"
+                                        class="tombol-putar-laras fokus-bulat min-h-[44px] px-4 py-2 rounded-full bg-gading text-tinta font-bold text-xs inline-flex items-center gap-2 transition-colors">
+                                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                        <span data-label-putar>Putar urutan</span>
+                                    </button>
+                                </div>
+                                <h3 class="font-display text-xl font-semibold text-gading mb-2">Suasana riang dan lapang</h3>
+                                <p class="text-tembaga-100 text-sm leading-relaxed mb-5">
+                                    Laras ini umum terdengar pada tembang dolanan seperti Cublak-Cublak Suweng, Padhang Bulan, dan Lancaran Ricik-Ricik.
+                                </p>
+                            </div>
+
+                            <div class="grid-bilah-slendro" role="group" aria-label="Bilah nada Slendro Saron Barung">
+                                <button type="button" class="tombol-bilah fokus-bulat" data-audio="./aset/audio/saron barung/Saron barung slendro 1.mp3" data-label-nada="Slendro 1 (ji)">
+                                    <span class="angka-bilah">1</span>
+                                    <span class="nama-bilah">ji</span>
+                                </button>
+                                <button type="button" class="tombol-bilah fokus-bulat" data-audio="./aset/audio/saron barung/Saron barung slendro 2.mp3" data-label-nada="Slendro 2 (ro)">
+                                    <span class="angka-bilah">2</span>
+                                    <span class="nama-bilah">ro</span>
+                                </button>
+                                <button type="button" class="tombol-bilah fokus-bulat" data-audio="./aset/audio/saron barung/Saron barung slendro 3.mp3" data-label-nada="Slendro 3 (lu)">
+                                    <span class="angka-bilah">3</span>
+                                    <span class="nama-bilah">lu</span>
+                                </button>
+                                <button type="button" class="tombol-bilah fokus-bulat" data-audio="./aset/audio/saron barung/Saron barung slendro 5.mp3" data-label-nada="Slendro 5 (ma)">
+                                    <span class="angka-bilah">5</span>
+                                    <span class="nama-bilah">ma</span>
+                                </button>
+                                <button type="button" class="tombol-bilah fokus-bulat" data-audio="./aset/audio/saron barung/Saron barung slendro 6.mp3" data-label-nada="Slendro 6 (nem)">
+                                    <span class="angka-bilah">6</span>
+                                    <span class="nama-bilah">nem</span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <article class="panel-laras rounded-panggung p-6 flex flex-col justify-between gap-5">
+                            <div>
+                                <div class="flex items-center justify-between gap-3 mb-4">
+                                    <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-pelog-700 text-gading">Pelog</span>
+                                    <button type="button" data-putar-laras="pelog" aria-pressed="false"
+                                        class="tombol-putar-laras fokus-bulat min-h-[44px] px-4 py-2 rounded-full bg-gading text-tinta font-bold text-xs inline-flex items-center gap-2 transition-colors">
+                                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                        <span data-label-putar>Putar urutan</span>
+                                    </button>
+                                </div>
+                                <h3 class="font-display text-xl font-semibold text-gading mb-2">Suasana tenang dan hangat</h3>
+                                <p class="text-tembaga-100 text-sm leading-relaxed mb-5">
+                                    Laras ini banyak dipakai pada tembang seperti Suwe Ora Jamu, Gundhul-Gundhul Pacul, Lir-Ilir, dan Gambang Suling.
+                                </p>
+                            </div>
+
+                            <div class="grid-bilah-pelog" role="group" aria-label="Bilah nada Pelog Saron Barung">
+                                <button type="button" class="tombol-bilah fokus-bulat" data-audio="./aset/audio/saron barung/Saron barung pelog 1.mp3" data-label-nada="Pelog 1 (ji)">
+                                    <span class="angka-bilah">1</span>
+                                    <span class="nama-bilah">ji</span>
+                                </button>
+                                <button type="button" class="tombol-bilah fokus-bulat" data-audio="./aset/audio/saron barung/Saron barung pelog 2.mp3" data-label-nada="Pelog 2 (ro)">
+                                    <span class="angka-bilah">2</span>
+                                    <span class="nama-bilah">ro</span>
+                                </button>
+                                <button type="button" class="tombol-bilah fokus-bulat" data-audio="./aset/audio/saron barung/Saron barung pelog 3.mp3" data-label-nada="Pelog 3 (lu)">
+                                    <span class="angka-bilah">3</span>
+                                    <span class="nama-bilah">lu</span>
+                                </button>
+                                <button type="button" class="tombol-bilah fokus-bulat" data-audio="./aset/audio/saron barung/Saron barung pelog 4.mp3" data-label-nada="Pelog 4 (pat)">
+                                    <span class="angka-bilah">4</span>
+                                    <span class="nama-bilah">pat</span>
+                                </button>
+                                <button type="button" class="tombol-bilah fokus-bulat" data-audio="./aset/audio/saron barung/Saron barung pelog 5.mp3" data-label-nada="Pelog 5 (ma)">
+                                    <span class="angka-bilah">5</span>
+                                    <span class="nama-bilah">ma</span>
+                                </button>
+                                <button type="button" class="tombol-bilah fokus-bulat" data-audio="./aset/audio/saron barung/Saron barung pelog 6.mp3" data-label-nada="Pelog 6 (nem)">
+                                    <span class="angka-bilah">6</span>
+                                    <span class="nama-bilah">nem</span>
+                                </button>
+                                <button type="button" class="tombol-bilah fokus-bulat" data-audio="./aset/audio/saron barung/Saron barung pelog 7.mp3" data-label-nada="Pelog 7 (pi)">
+                                    <span class="angka-bilah">7</span>
+                                    <span class="nama-bilah">pi</span>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <p id="status-audio-laras" role="status" aria-live="polite" class="status-audio-laras text-sm font-semibold text-kuningan-200">
+                        Ketuk salah satu angka notasi untuk mendengar bunyinya.
+                    </p>
+                </div>
+            </section>
+
+            <!-- BAB 3: KELUARGA INSTRUMEN (PLAT GALERI GELAP TRANSPARAN) -->
+            <section id="bab-keluarga" data-bab="2" class="bab-cerita bab-scrim-tengah">
+                <div class="wadah-bab wadah-cerita">
+                    <div class="kepala-keluarga">
+                        <div class="kepala-keluarga-teks">
+                            <h2 class="font-display text-display-md font-bold text-gading mb-3">Bunyi perunggu, bilah, dan kulit</h2>
+                            <p class="text-tembaga-100 text-base font-medium leading-relaxed">
+                                Setiap kelompok alat musik di pendopo memegang peran yang berbeda, dari membuka alur melodi sampai menutup putaran gongan.
+                            </p>
+                        </div>
+                        <button type="button" data-buka-sejarah-filter="semua"
+                            class="tombol-buka-galeri-bab fokus-bulat tombol-taktil min-h-[44px] px-5 py-2.5 rounded-full bg-kuningan-400 hover:bg-kuningan-300 border-b-kuningan-600 text-tinta font-bold text-sm inline-flex items-center gap-2 shrink-0">
+                            <span>Buka galeri sejarah</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="grid-keluarga">
+                        <article class="kartu-keluarga kartu-keluarga-galap rounded-kartu p-5 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-kuningan-400 text-tinta">Pencon</span>
+                                    <span class="text-xs font-bold text-tembaga-200">Penutup gongan</span>
+                                </div>
+                                <div class="bingkai-panggung-keluarga mx-auto mb-4 p-3 flex items-center justify-center">
+                                    <img src="./aset/gambar/instrumen/gong_pelog.svg" alt="Ilustrasi Gong Ageng" class="gambar-keluarga w-full h-full object-contain">
+                                </div>
+                                <h3 class="font-display text-xl font-bold text-gading mb-1.5">Gong Ageng</h3>
+                                <p class="text-tembaga-100 text-sm leading-relaxed">
+                                    Berbunyi rendah dan bergema panjang untuk menandai selesainya satu putaran lagu.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <button type="button" class="tombol-dengar-keluarga fokus-bulat min-h-[44px] px-4 py-2 rounded-kontrol bg-kuningan-400 hover:bg-kuningan-300 text-tinta font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                                    data-audio="./aset/audio/gong/gong 1.mp3">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                                    </svg>
+                                    <span>Dengar bunyi</span>
+                                </button>
+                                <button type="button" data-buka-sejarah-filter="pencon"
+                                    class="tombol-sejarah-kartu fokus-bulat min-h-[44px] px-4 py-2 rounded-kontrol font-bold text-sm transition-colors">
+                                    Lihat di Sejarah
+                                </button>
+                            </div>
+                        </article>
+
+                        <article class="kartu-keluarga kartu-keluarga-galap rounded-kartu p-5 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-kuningan-400 text-tinta">Pencon</span>
+                                    <span class="text-xs font-bold text-tembaga-200">Pembuka melodi</span>
+                                </div>
+                                <div class="bingkai-panggung-keluarga mx-auto mb-4 p-3 flex items-center justify-center">
+                                    <img src="./aset/gambar/instrumen/bonang_barung_pelog.svg" alt="Ilustrasi Bonang Barung" class="gambar-keluarga w-full h-full object-contain">
+                                </div>
+                                <h3 class="font-display text-xl font-bold text-gading mb-1.5">Bonang Barung</h3>
+                                <p class="text-tembaga-100 text-sm leading-relaxed">
+                                    Deretan gong kecil di atas rancakan yang memberi petunjuk arah melodi gendhing.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <button type="button" class="tombol-dengar-keluarga fokus-bulat min-h-[44px] px-4 py-2 rounded-kontrol bg-kuningan-400 hover:bg-kuningan-300 text-tinta font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                                    data-audio="./aset/audio/bonang barung/bonang barung pelog .1.mp3">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                                    </svg>
+                                    <span>Dengar bunyi</span>
+                                </button>
+                                <button type="button" data-buka-sejarah-filter="pencon"
+                                    class="tombol-sejarah-kartu fokus-bulat min-h-[44px] px-4 py-2 rounded-kontrol font-bold text-sm transition-colors">
+                                    Lihat di Sejarah
+                                </button>
+                            </div>
+                        </article>
+
+                        <article class="kartu-keluarga kartu-keluarga-galap rounded-kartu p-5 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-tembaga-100 text-tinta">Bilah Saron</span>
+                                    <span class="text-xs font-bold text-tembaga-200">Melodi inti</span>
+                                </div>
+                                <div class="bingkai-panggung-keluarga mx-auto mb-4 p-3 flex items-center justify-center">
+                                    <img src="./aset/gambar/instrumen/saron_barong_pelog.svg" alt="Ilustrasi Saron Barung" class="gambar-keluarga w-full h-full object-contain">
+                                </div>
+                                <h3 class="font-display text-xl font-bold text-gading mb-1.5">Saron Barung</h3>
+                                <p class="text-tembaga-100 text-sm leading-relaxed">
+                                    Bilah perunggu berukuran sedang yang membawa kerangka melodi pokok lagu.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <button type="button" class="tombol-dengar-keluarga fokus-bulat min-h-[44px] px-4 py-2 rounded-kontrol bg-kuningan-400 hover:bg-kuningan-300 text-tinta font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                                    data-audio="./aset/audio/saron barung/Saron barung pelog 3.mp3">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                                    </svg>
+                                    <span>Dengar bunyi</span>
+                                </button>
+                                <button type="button" data-buka-sejarah-filter="saron"
+                                    class="tombol-sejarah-kartu fokus-bulat min-h-[44px] px-4 py-2 rounded-kontrol font-bold text-sm transition-colors">
+                                    Lihat di Sejarah
+                                </button>
+                            </div>
+                        </article>
+
+                        <article class="kartu-keluarga kartu-keluarga-galap rounded-kartu p-5 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-kuningan-200 text-tinta">Perkusi</span>
+                                    <span class="text-xs font-bold text-tembaga-200">Pengatur tempo</span>
+                                </div>
+                                <div class="bingkai-panggung-keluarga mx-auto mb-4 p-3 flex items-center justify-center">
+                                    <img src="./aset/gambar/instrumen/kendang_ikon.svg" alt="Ilustrasi Kendang" class="gambar-keluarga w-full h-full object-contain">
+                                </div>
+                                <h3 class="font-display text-xl font-bold text-gading mb-1.5">Kendang</h3>
+                                <p class="text-tembaga-100 text-sm leading-relaxed">
+                                    Kulit kayu bersisi ganda yang dipukul langsung dengan tangan untuk memimpin tempo.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <button type="button" class="tombol-dengar-keluarga fokus-bulat min-h-[44px] px-4 py-2 rounded-kontrol bg-kuningan-400 hover:bg-kuningan-300 text-tinta font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                                    data-audio="./aset/audio/kendang/kendang 1.mp3">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                                    </svg>
+                                    <span>Dengar bunyi</span>
+                                </button>
+                                <button type="button" data-buka-sejarah-filter="perkusi"
+                                    class="tombol-sejarah-kartu fokus-bulat min-h-[44px] px-4 py-2 rounded-kontrol font-bold text-sm transition-colors">
+                                    Lihat di Sejarah
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAB 4: STUDIO AR -->
+            <section id="bab-studio" data-bab="3" class="bab-cerita bab-scrim-tengah">
+                <div class="wadah-bab wadah-cerita wadah-studio">
+                    <div class="grid-studio">
+                        <div class="kolom-studio-info flex flex-col gap-6">
+                            <div>
+                                <h2 class="font-display text-display-md font-bold text-gading mb-3">Siap menabuh lewat kamera?</h2>
+                                <p class="text-tembaga-100 text-base font-medium leading-relaxed">
+                                    Siapkan kartu marker cetak di depan kamera, atau pilih mode Manual jika ingin langsung memainkan instrumen di layar.
+                                </p>
+                            </div>
+
+                            <ol class="flex flex-col gap-3">
+                                <li class="langkah-studio rounded-kartu p-4 flex items-start gap-3.5">
+                                    <span class="nomor-langkah" aria-hidden="true">1</span>
+                                    <div>
+                                        <p class="font-display font-semibold text-base text-gading">Pindai kartu atau pilih Manual</p>
+                                        <p class="text-tembaga-100 text-sm leading-relaxed">Arahkan kamera ke kartu instrumen sampai bentuk gamelannya tampil di layar.</p>
+                                    </div>
+                                </li>
+                                <li class="langkah-studio rounded-kartu p-4 flex items-start gap-3.5">
+                                    <span class="nomor-langkah" aria-hidden="true">2</span>
+                                    <div>
+                                        <p class="font-display font-semibold text-base text-gading">Arahkan ujung telunjuk</p>
+                                        <p class="text-tembaga-100 text-sm leading-relaxed">Gerakkan jari telunjuk di depan kamera menuju bilah atau pencon yang ingin dipukul.</p>
+                                    </div>
+                                </li>
+                                <li class="langkah-studio rounded-kartu p-4 flex items-start gap-3.5">
+                                    <span class="nomor-langkah" aria-hidden="true">3</span>
+                                    <div>
+                                        <p class="font-display font-semibold text-base text-gading">Tahan setengah detik</p>
+                                        <p class="text-tembaga-100 text-sm leading-relaxed">Begitu cincin kuningan terisi penuh, nada gamelan langsung berbunyi tanpa jeda.</p>
+                                    </div>
+                                </li>
+                            </ol>
+
+                            <div class="flex flex-wrap items-center gap-3 pt-1">
+                                <button id="tombol-mulai-bawah" type="button"
+                                    class="fokus-bulat tombol-taktil min-h-[52px] px-7 py-3 rounded-full bg-kuningan-400 hover:bg-kuningan-300 border-b-kuningan-600 text-tinta font-bold text-base shadow-mengambang inline-flex items-center justify-center gap-2.5">
+                                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                                            d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>Mulai Bermain AR</span>
+                                </button>
+
+                                <button id="tombol-cetak-kartu" type="button"
+                                    class="tombol-sejarah-bawah fokus-bulat tombol-taktil min-h-[52px] px-5 py-3 rounded-full bg-tinta hover:bg-sogan-900 border-b-black/55 text-gading font-bold text-sm transition-colors">
+                                    Belum memiliki kartu?
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="kolom-studio-kartu">
+                            <div id="kipas-kartu-ar" class="kipas-kartu-ar">
+                                <img src="./aset/gambar/kartu/card_gong.webp" alt="Contoh kartu marker AR Gong Ageng" class="kartu-kipas kartu-kipas-kiri">
+                                <img src="./aset/gambar/kartu/card_saron_barung.webp" alt="Contoh kartu marker AR Saron Barung" class="kartu-kipas kartu-kipas-kanan">
+                                <img src="./aset/gambar/kartu/card_kendang.webp" alt="Contoh kartu marker AR Kendang" class="kartu-kipas kartu-kipas-tengah">
+                                <img src="./aset/gambar/maskot_kartu.webp" alt="Maskot NusantARa menunjukkan kartu gamelan" class="maskot-studio-bawah">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================================================================
+             SEJARAH GAMELAN - Lantai Galeri Pencon.
+             Panel panggung, kartu hero dengan ilustrasi menembus tepi atas,
+             dan antrean cincin yang meluncur. Mengikuti referencee.gif.
+             ================================================================== -->
+        <div id="layar-sejarah"
+            class="layar-penuh lantai-galeri font-quicksand text-gading overflow-y-auto overflow-x-hidden sembunyi relative">
+
+            <!-- Cakram pencon raksasa di latar halaman, di BELAKANG panel. -->
+            <div aria-hidden="true" class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+                <div class="cakram-latar-galeri absolute -right-[16rem] -top-[20rem] w-[58rem] h-[58rem] rounded-full"></div>
+            </div>
+
+            <!-- TAMPILAN 1: GALERI KAROSEL -->
+            <div id="tampilan-galeri-sejarah" class="relative z-10 min-h-full flex p-3 sm:p-5 lg:p-7 aman-atas aman-bawah">
+                <section class="panggung-galeri w-full max-w-[1180px] mx-auto my-auto shadow-panggung">
+
+                    <!-- Latar panel senada besalen Jawa hangat, diklip di lapisannya sendiri -->
+                    <div class="lapis-latar-panggung" aria-hidden="true">
+                        <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(84, 30, 12, 0.88) 0%, rgba(62, 22, 9, 0.90) 74%, rgba(48, 17, 7, 0.94) 74.4%, rgba(38, 13, 5, 0.96) 100%); border: 1px solid rgba(255, 224, 138, 0.36); border-radius: inherit;"></div>
+                    </div>
+
+                    <div class="relative z-10 px-4 sm:px-6 lg:px-9 pt-5 pb-6 lg:pb-8">
+
+                        <!-- Baris kontrol atas: hanya tombol Kembali -->
+                        <div class="w-full flex items-center justify-start pb-2">
+                            <button id="tombol-kembali-sejarah" type="button" aria-label="Kembali ke beranda"
+                                class="fokus-bulat min-h-[44px] px-4 py-2 kaca-nav-beranda rounded-full text-gading hover:bg-white/15 transition-colors flex items-center gap-2 shrink-0 font-bold text-sm">
+                                <svg class="w-5 h-5 text-kuningan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                                </svg>
+                                <span>Kembali</span>
+                            </button>
+                        </div>
+
+                        <!-- Tajuk editorial rata tengah -->
+                        <div class="pt-3 text-center max-w-2xl mx-auto">
+                            <p class="text-sm font-bold text-kuningan-300 mb-1.5">Warisan Budaya Nusantara</p>
+                            <h1 class="font-display text-display-lg font-bold text-gading mb-2.5">
+                                Dunia Gamelan Jawa
+                            </h1>
+                            <p class="text-tembaga-100 text-sm sm:text-base font-medium leading-relaxed">
+                                Gamelan Jawa telah berkembang sejak masa kerajaan kuno di Nusantara, terekam pada relief Candi Borobudur abad ke-9, lalu tumbuh menjadi ansambel perunggu, kayu, dan kulit yang dimainkan bersama dalam satu harmoni.
+                            </p>
+                        </div>
+
+                        <!-- Karosel cincin terpusat & dapat digeser -->
+                        <div class="w-full mt-6 sm:mt-8 flex flex-col items-center gap-4">
+                            <div id="viewport-karosel-tengah" class="viewport-karosel-tengah w-full">
+                                <div id="trek-antrean" class="trek-karosel-tengah" role="list" aria-label="Daftar alat musik gamelan">
+                                    <!-- Delapan kartu dibuat sekali oleh js/sejarahGamelan.js -->
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-center gap-3">
+                                <button id="tombol-sejarah-prev" type="button" aria-label="Alat musik sebelumnya"
+                                    class="fokus-bulat w-11 h-11 rounded-full kaca-nav-beranda text-gading hover:bg-white/15 flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+                                    </svg>
+                                </button>
+                                <span id="indikator-posisi-sejarah" class="px-4 py-1.5 rounded-full kaca-nav-beranda text-xs sm:text-sm font-bold text-kuningan-200 angka-tabular" aria-live="polite">1 / 8</span>
+                                <button id="tombol-sejarah-next" type="button" aria-label="Alat musik berikutnya"
+                                    class="fokus-bulat w-11 h-11 rounded-full kaca-nav-beranda text-gading hover:bg-white/15 flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <p id="pesan-antrean-kosong" class="hidden text-sm font-semibold text-tembaga-100 kartu-studio-detail rounded-kontrol px-4 py-3 text-center">
+                                Hanya ada satu alat musik di kategori ini.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- TAMPILAN 2: DETAIL INSTRUMEN -->
+            <div id="tampilan-detail-sejarah"
+                class="hidden min-h-full lantai-detail flex-col justify-between p-4 sm:p-6 md:p-8 aman-atas aman-bawah">
+
+                <div class="w-full max-w-6xl mx-auto flex items-center justify-between gap-3 shrink-0 mb-5">
+                    <button id="tombol-kembali-galeri" type="button"
+                        class="fokus-bulat min-h-[44px] px-4 py-2 rounded-full kaca-nav-beranda text-gading hover:bg-white/15 font-bold text-sm inline-flex items-center gap-2 transition-colors">
+                        <svg class="w-5 h-5 text-kuningan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                        <span>Kembali ke galeri</span>
+                    </button>
+                    <span id="peran-detail-sejarah" class="px-3.5 py-1.5 rounded-full text-sm font-bold bg-kuningan-400 text-tinta">Peran</span>
+                </div>
+
+                <div class="w-full max-w-6xl mx-auto my-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center py-2">
+
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                        <div class="panggung-3d-terbuka w-full max-w-[27rem] aspect-[5/4] relative flex items-center justify-center">
+                            <div id="wadah-3d-sejarah" class="w-full h-full" aria-label="Model 3D interaktif instrumen gamelan. Geser untuk memutar, atau ketuk untuk membunyikan."></div>
+                            <!-- Fallback 2D otomatis bila WebGL tidak tersedia -->
+                            <img id="gambar-detail-sejarah"
+                                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3C/svg%3E" alt=""
+                                class="hidden w-full h-full object-contain p-5 drop-shadow-[0_14px_20px_rgba(90,34,15,0.26)]">
+                        </div>
+
+                        <div class="mt-2 flex flex-col items-center gap-3 w-full max-w-sm">
+                            <button id="tombol-bunyi-detail-3d" type="button"
+                                class="fokus-bulat tombol-taktil min-h-[44px] px-6 py-2.5 rounded-full bg-kuningan-400 hover:bg-kuningan-300 border-b-kuningan-600 text-tinta text-sm font-bold inline-flex items-center gap-2 shadow-mengambang">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                                </svg>
+                                <span data-label-bunyi-3d>Bunyikan</span>
+                            </button>
+                            <p id="ringkasan-detail-sejarah" class="kartu-studio-detail rounded-kartu px-4 py-2.5 text-sm font-semibold text-tembaga-100 leading-snug text-center"></p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 flex flex-col gap-3.5">
+                        <div>
+                            <p class="text-sm font-bold text-kuningan-300 mb-1">Ensiklopedia Gamelan</p>
+                            <h2 id="judul-detail-sejarah" class="font-display text-display-md font-bold text-gading">Instrumen</h2>
+                        </div>
+
+                        <section class="kartu-studio-detail rounded-kartu p-5">
+                            <h3 class="font-display text-lg font-semibold text-kuningan-300 mb-1.5 flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-[8px] bg-kuningan-400 text-tinta flex items-center justify-center shrink-0" aria-hidden="true">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </span>
+                                Asal-usul
+                            </h3>
+                            <p id="teks-asal-usul" class="text-tembaga-100 text-sm md:text-base font-medium leading-relaxed"></p>
+                        </section>
+
+                        <section class="kartu-studio-detail rounded-kartu p-5">
+                            <h3 class="font-display text-lg font-semibold text-kuningan-300 mb-1.5 flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-[8px] bg-kuningan-400 text-tinta flex items-center justify-center shrink-0" aria-hidden="true">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.36-1.86M17 20H7m10 0v-2c0-.66-.13-1.3-.36-1.86m0 0A5 5 0 007 18v2m10-10a3 3 0 11-6 0 3 3 0 016 0zM7 20H2v-2a3 3 0 015.36-1.86M7 20v-2c0-.66.13-1.3.36-1.86"></path>
+                                    </svg>
+                                </span>
+                                Fungsi dalam ansambel
+                            </h3>
+                            <p id="teks-fungsi" class="text-tembaga-100 text-sm md:text-base font-medium leading-relaxed"></p>
+                        </section>
+
+                        <section class="kartu-studio-detail rounded-kartu p-5">
+                            <h3 class="font-display text-lg font-semibold text-kuningan-300 mb-1.5 flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-[8px] bg-kuningan-400 text-tinta flex items-center justify-center shrink-0" aria-hidden="true">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"></path>
+                                    </svg>
+                                </span>
+                                Cara memainkan
+                            </h3>
+                            <p id="teks-cara-memainkan" class="text-tembaga-100 text-sm md:text-base font-medium leading-relaxed"></p>
+                        </section>
+                    </div>
+                </div>
+
+                <div class="w-full max-w-6xl mx-auto pt-5 mt-4 border-t border-kuningan-200/20 shrink-0">
+                    <p id="label-instrumen-lainnya" class="text-sm font-bold text-kuningan-200 mb-3 text-center">Alat musik lainnya</p>
+                    <div id="daftar-instrumen-lainnya" class="daftar-instrumen-lainnya-tengah pb-1" role="list" aria-labelledby="label-instrumen-lainnya">
+                        <!-- Diisi via js/sejarahGamelan.js -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== LAYAR LOADING ==================== -->
+        <div id="layar-loading" role="status" aria-live="polite"
+            class="layar-penuh lapis-loading flex flex-col items-center justify-center sembunyi z-50 p-4">
+            <div class="kaca-modal rounded-panggung p-7 md:p-9 flex flex-col items-center max-w-sm w-full text-center text-tinta">
+                <div class="w-32 h-32 rounded-panggung bg-pasir-100 border border-pasir-300 p-3 flex items-center justify-center mb-5 shadow-duduk">
+                    <img src="./aset/gambar/maskot_kartu.webp" alt="" aria-hidden="true" class="w-full h-full object-contain">
+                </div>
+                <div class="flex gap-2 mb-4" aria-hidden="true">
+                    <div class="titik-muat w-3.5 h-3.5 bg-kuningan-400 rounded-full"></div>
+                    <div class="titik-muat w-3.5 h-3.5 bg-tembaga-600 rounded-full" style="animation-delay: 0.16s"></div>
+                    <div class="titik-muat w-3.5 h-3.5 bg-sogan-800 rounded-full" style="animation-delay: 0.32s"></div>
+                </div>
+                <h2 class="font-display text-xl md:text-2xl font-semibold text-tinta mb-1.5">Menyiapkan besalen AR</h2>
+                <p id="teks-status" class="text-sogan-800 font-semibold text-sm md:text-base">Menyiapkan kamera dan pelacak tangan...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== MODAL PILIHAN LARAS ==================== -->
+    <div id="modal-pilih-laras" role="dialog" aria-modal="true" aria-labelledby="judul-modal-laras"
+        class="fixed inset-0 w-full h-full sembunyi flex items-center justify-center p-4 z-[70]"
+        style="background: rgba(44, 26, 18, 0.66); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);">
+        <div class="kaca-modal rounded-panggung w-full max-w-sm md:max-w-md flex flex-col relative overflow-hidden transform transition-transform scale-95" id="konten-modal-laras">
+            <button id="tombol-tutup-modal-laras" type="button" aria-label="Tutup pilihan laras"
+                class="absolute top-3.5 right-3.5 w-11 h-11 text-sogan-700 hover:text-tinta hover:bg-pasir-200 transition-colors bg-gading rounded-kontrol border border-pasir-300 flex items-center justify-center z-20">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <div class="motif-kawung bg-kuningan-200 p-5 md:p-6 border-b border-kuningan-400 flex flex-col items-center text-center">
+                <img src="./aset/gambar/maskot_tabuh.webp" alt="" aria-hidden="true" class="w-24 h-24 md:w-28 md:h-28 object-contain mb-1.5">
+                <h2 id="judul-modal-laras" class="font-display text-2xl md:text-3xl font-semibold text-tinta mb-1">Pilih laras</h2>
+                <p class="text-sm font-bold text-tembaga-800 max-w-xs">Alat musik ini punya dua tangga nada khas Jawa. Pilih yang ingin dimainkan.</p>
+            </div>
+
+            <div class="p-5 md:p-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <button type="button" data-laras="pelog"
+                    class="tombol-pilih-laras tombol-taktil w-full min-h-[112px] bg-pelog-700 hover:bg-pelog-800 border-b-pelog-800 text-gading rounded-kartu p-4 shadow-duduk flex flex-col items-center justify-center gap-1">
+                    <svg class="w-7 h-7 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3c2.2 2.4 2.2 5.2 0 7.5C9.8 8.2 9.8 5.4 12 3zm0 10.5c2.2 2.3 2.2 5.1 0 7.5-2.2-2.4-2.2-5.2 0-7.5zM3 12c2.4-2.2 5.2-2.2 7.5 0-2.3 2.2-5.1 2.2-7.5 0zm10.5 0c2.3-2.2 5.1-2.2 7.5 0-2.4 2.2-5.2 2.2-7.5 0z"></path>
+                    </svg>
+                    <span class="font-display text-xl font-semibold">Pelog</span>
+                    <span class="text-xs font-semibold text-pelog-100">7 nada, nuansa syahdu</span>
+                </button>
+                <button type="button" data-laras="slendro"
+                    class="tombol-pilih-laras tombol-taktil w-full min-h-[112px] bg-slendro-700 hover:bg-slendro-800 border-b-slendro-800 text-gading rounded-kartu p-4 shadow-duduk flex flex-col items-center justify-center gap-1">
+                    <svg class="w-7 h-7 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3l2.6 5.5 6 .8-4.3 4.2 1 6-5.3-2.9L6.7 19.5l1-6L3.4 9.3l6-.8L12 3z"></path>
+                    </svg>
+                    <span class="font-display text-xl font-semibold">Slendro</span>
+                    <span class="text-xs font-semibold text-slendro-100">5 nada, nuansa riang</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PILIHAN INSTRUMEN MANUAL ==================== -->
+    <div id="modal-pilih-instrumen" role="dialog" aria-modal="true" aria-labelledby="judul-modal-instrumen"
+        class="fixed inset-0 w-full h-full sembunyi flex items-center justify-center p-4 z-[75]"
+        style="background: rgba(44, 26, 18, 0.66); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);">
+        <div class="kaca-modal rounded-panggung w-full max-w-2xl overflow-hidden flex flex-col relative max-h-[86vh]">
+            <div class="bg-tembaga-800 p-4 md:p-5 border-b border-tembaga-900 flex justify-between items-center gap-2">
+                <div class="w-11 shrink-0" aria-hidden="true"></div>
+                <h2 id="judul-modal-instrumen" class="font-display text-xl md:text-2xl font-semibold text-gading text-center">Pilih alat musikmu</h2>
+                <button id="tombol-tutup-pilih-instrumen" type="button" aria-label="Tutup pilihan instrumen"
+                    class="w-11 h-11 text-sogan-800 hover:text-gading hover:bg-tinta transition-colors bg-gading rounded-kontrol flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="daftar-tombol-instrumen-manual" class="p-4 md:p-6 grid grid-cols-2 md:grid-cols-3 gap-4 overflow-y-auto max-h-[62vh]">
+                <!-- Diisi via js/app.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PILIHAN LAGU ==================== -->
+    <div id="modal-pilih-lagu" role="dialog" aria-modal="true" aria-labelledby="judul-modal-lagu"
+        class="fixed inset-0 w-full h-full sembunyi flex items-center justify-center p-4 z-[76]"
+        style="background: rgba(44, 26, 18, 0.66); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);">
+        <div class="kaca-modal rounded-panggung w-full max-w-xl overflow-hidden flex flex-col relative max-h-[86vh]">
+            <div class="motif-kawung bg-kuningan-400 p-4 md:p-5 border-b border-kuningan-600 flex justify-between items-center gap-2">
+                <div class="w-11 shrink-0" aria-hidden="true"></div>
+                <h2 id="judul-modal-lagu" class="font-display text-lg md:text-2xl font-semibold text-tinta text-center">Pilih lagu gamelan Jawa</h2>
+                <button id="tombol-tutup-pilih-lagu" type="button" aria-label="Tutup pilihan lagu"
+                    class="w-11 h-11 text-sogan-800 hover:text-gading hover:bg-tinta transition-colors bg-gading rounded-kontrol flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="px-4 md:px-5 py-2.5 bg-pasir-100 border-b border-pasir-300 flex items-center justify-between gap-2">
+                <p class="text-sm font-bold text-sogan-800 truncate">
+                    Alat musik aktif: <span id="info-instrumen-lagu" class="font-bold text-tembaga-700">-</span>
+                </p>
+                <button id="tombol-ganti-alat-dari-lagu" type="button"
+                    class="shrink-0 min-h-[44px] px-3.5 py-2 rounded-kontrol text-sm font-bold bg-gading hover:bg-tembaga-50 text-tembaga-700 border border-pasir-300 transition-colors">
+                    Ganti alat
+                </button>
+            </div>
+
+            <div class="px-4 md:px-5 py-3 flex flex-wrap items-center justify-between gap-2 bg-gading border-b border-pasir-300">
+                <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter laras lagu">
+                    <button type="button" data-filter-laras="semua" aria-pressed="true" class="filter-lagu-btn min-h-[44px] px-3.5 py-2 rounded-kontrol text-sm font-bold bg-tinta text-gading">Semua</button>
+                    <button type="button" data-filter-laras="pelog" aria-pressed="false" class="filter-lagu-btn min-h-[44px] px-3.5 py-2 rounded-kontrol text-sm font-bold bg-pelog-100 text-pelog-800 hover:bg-pelog-50">Pelog</button>
+                    <button type="button" data-filter-laras="slendro" aria-pressed="false" class="filter-lagu-btn min-h-[44px] px-3.5 py-2 rounded-kontrol text-sm font-bold bg-slendro-100 text-slendro-800 hover:bg-slendro-50">Slendro</button>
+                </div>
+                <button id="tombol-main-bebas" type="button" class="min-h-[44px] px-3.5 py-2 rounded-kontrol text-sm font-bold bg-pasir-100 hover:bg-pasir-200 text-sogan-800 border border-pasir-300 transition-colors">Main bebas</button>
+            </div>
+
+            <div id="daftar-lagu-modal" class="p-4 md:p-5 space-y-3 overflow-y-auto flex-1">
+                <!-- Diisi via js/app.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL CETAK KARTU AR (EKSPOR PDF) ==================== -->
+    <div id="modal-cetak-kartu" role="dialog" aria-modal="true" aria-labelledby="judul-modal-cetak-kartu"
+        class="fixed inset-0 w-full h-full sembunyi flex items-center justify-center p-4 z-[78]"
+        style="background: rgba(44, 26, 18, 0.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);">
+        <div class="kaca-modal kotak-modal-cetak-kartu rounded-panggung w-full overflow-hidden flex flex-col relative">
+            <div class="bg-tembaga-800 p-4 md:p-5 border-b border-tembaga-900 flex justify-between items-center gap-3">
+                <div>
+                    <h2 id="judul-modal-cetak-kartu" class="font-display text-lg md:text-2xl font-semibold text-gading">Cetak Kartu AR Gamelan</h2>
+                    <p class="text-xs sm:text-sm font-medium text-tembaga-100">Pilih kartu marker yang ingin dicetak, lalu ekspor ke PDF siap potong.</p>
+                </div>
+                <button id="tombol-tutup-cetak-kartu" type="button" aria-label="Tutup cetak kartu"
+                    class="w-11 h-11 text-sogan-800 hover:text-gading hover:bg-tinta transition-colors bg-gading rounded-kontrol flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="px-4 md:px-6 py-3 bg-pasir-100 border-b border-pasir-300 flex flex-wrap items-center justify-between gap-2">
+                <span id="info-jumlah-kartu" class="text-sm font-bold text-sogan-800">8 dari 8 kartu dipilih</span>
+                <button id="tombol-pilih-semua-kartu" type="button"
+                    class="min-h-[40px] px-3.5 py-1.5 rounded-kontrol text-xs sm:text-sm font-bold bg-gading hover:bg-pasir-200 text-tinta border border-pasir-300 transition-colors">
+                    Pilih / Batal semua
+                </button>
+            </div>
+
+            <div id="daftar-cetak-kartu" class="p-4 md:p-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 overflow-y-auto flex-1">
+                <!-- Diisi via js/cetakKartu.js -->
+            </div>
+
+            <div class="p-4 md:px-6 bg-gading border-t border-pasir-300 flex flex-wrap items-center justify-between gap-3">
+                <p class="text-xs sm:text-sm font-semibold text-sogan-700">Pada jendela cetak, pilih tujuan "Save as PDF".</p>
+                <button id="tombol-ekspor-pdf" type="button"
+                    class="tombol-taktil min-h-[48px] px-6 py-2.5 rounded-full bg-kuningan-400 hover:bg-kuningan-300 border-b-kuningan-600 text-tinta font-bold text-sm inline-flex items-center gap-2 shrink-0">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span>Ekspor ke PDF</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL ERROR ==================== -->
+    <div id="modal-error" role="alertdialog" aria-modal="true" aria-labelledby="judul-modal-error" aria-describedby="pesan-error"
+        class="fixed inset-0 w-full h-full sembunyi flex items-center justify-center p-4 z-[80]"
+        style="background: rgba(44, 26, 18, 0.66); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);">
+        <div class="kaca-modal rounded-panggung w-full max-w-sm overflow-hidden flex flex-col relative text-center">
+            <div class="bg-pelog-50 p-5 border-b border-pelog-100 flex flex-col items-center">
+                <div class="w-12 h-12 bg-pelog-100 text-pelog-700 rounded-kartu flex items-center justify-center mb-2" aria-hidden="true">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
+                    </svg>
+                </div>
+                <h2 id="judul-modal-error" class="font-display text-xl font-semibold text-tinta">Belum bisa mulai</h2>
+            </div>
+            <div class="p-6 flex flex-col items-center gap-5">
+                <p id="pesan-error" class="text-sogan-800 font-semibold text-sm md:text-base leading-relaxed"></p>
+                <button id="tombol-tutup-error" type="button"
+                    class="tombol-taktil w-full min-h-[44px] bg-pelog-700 hover:bg-pelog-800 border-b-pelog-800 text-gading font-bold py-3 px-6 rounded-kontrol shadow-duduk">
+                    Mengerti
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480" viewBox="0 0 600 480" fill="none">
+  <defs>
+    <linearGradient id="kendangWood" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#B05724"/>
+      <stop offset="42%" stop-color="#7A2E12"/>
+      <stop offset="78%" stop-color="#4A1A09"/>
+      <stop offset="100%" stop-color="#2C1006"/>
+    </linearGradient>
+    <linearGradient id="kendangStand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5A220F"/>
+      <stop offset="100%" stop-color="#240D05"/>
+    </linearGradient>
+    <radialGradient id="kendangSkinL" cx="42%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#FFF4DA"/>
+      <stop offset="58%" stop-color="#E4C796"/>
+      <stop offset="100%" stop-color="#B4894E"/>
+    </radialGradient>
+    <radialGradient id="kendangSkinR" cx="55%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#FFF0CE"/>
+      <stop offset="60%" stop-color="#DCBA82"/>
+      <stop offset="100%" stop-color="#A67A40"/>
+    </radialGradient>
+    <linearGradient id="kendangGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE9A8"/>
+      <stop offset="50%" stop-color="#F2B437"/>
+      <stop offset="100%" stop-color="#9B6610"/>
+    </linearGradient>
+    <filter id="kendangShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1A0904" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Bayangan bawah -->
+  <ellipse cx="300" cy="406" rx="188" ry="20" fill="#1C0903" fill-opacity="0.34"/>
+
+  <!-- Penyangga kayu (plangkan) -->
+  <g filter="url(#kendangShadow)">
+    <path d="M188 308 L156 392 L182 392 L208 320 Z" fill="url(#kendangStand)" stroke="#1A0904" stroke-width="3"/>
+    <path d="M412 308 L444 392 L418 392 L392 320 Z" fill="url(#kendangStand)" stroke="#1A0904" stroke-width="3"/>
+    <rect x="172" y="346" width="256" height="16" rx="8" fill="#3D170A" stroke="#1A0904" stroke-width="2.5"/>
+    <circle cx="188" cy="354" r="5" fill="url(#kendangGold)"/>
+    <circle cx="412" cy="354" r="5" fill="url(#kendangGold)"/>
+  </g>
+
+  <!-- Badan utama kendang -->
+  <g transform="rotate(-7 300 228)" filter="url(#kendangShadow)">
+    <!-- Badan kayu cembung (nangka/jati) -->
+    <path d="M132 138 C210 104, 385 112, 464 156 L464 300 C385 344, 210 352, 132 318 Z"
+          fill="url(#kendangWood)" stroke="#240D05" stroke-width="4"/>
+
+    <!-- Kilau atas badan kayu -->
+    <path d="M158 148 C230 120, 368 126, 444 162" stroke="#FFA463" stroke-opacity="0.42" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- Sabuk cincin kuningan tengah -->
+    <path d="M294 114 C304 176, 304 280, 294 342" stroke="url(#kendangGold)" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
+
+    <!-- Tali kulit penegang (janget) zigzag -->
+    <g stroke="#E9D2A4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+      <path d="M152 142 L208 188 L266 126 L326 190 L388 138 L444 172"/>
+      <path d="M152 186 L208 238 L266 176 L326 244 L388 188 L444 218"/>
+      <path d="M152 238 L208 286 L266 230 L326 296 L388 242 L444 268"/>
+      <path d="M152 288 L208 328 L266 284 L326 334 L388 288 L444 302"/>
+    </g>
+    <!-- Bayangan tali agar berdimensi -->
+    <g stroke="#2C1006" stroke-width="1.5" stroke-linecap="round" opacity="0.55">
+      <path d="M152 145 L208 191 L266 129 L326 193 L388 141 L444 175"/>
+      <path d="M152 241 L208 289 L266 233 L326 299 L388 245 L444 271"/>
+    </g>
+
+    <!-- Bingkai cincin rotan/kulit kiri (tebokan besar / bem) -->
+    <ellipse cx="132" cy="228" rx="40" ry="92" fill="#3A1508" stroke="#1E0A03" stroke-width="4"/>
+    <ellipse cx="132" cy="228" rx="33" ry="84" fill="none" stroke="url(#kendangGold)" stroke-width="3.5"/>
+    <!-- Membran kulit sisi kiri -->
+    <ellipse cx="129" cy="228" rx="28" ry="77" fill="url(#kendangSkinL)" stroke="#7A4F26" stroke-width="2.5"/>
+    <!-- Lingkaran tengah tabuh bem -->
+    <ellipse cx="128" cy="228" rx="16" ry="44" fill="none" stroke="#8C5D30" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+    <ellipse cx="128" cy="228" rx="8" ry="20" fill="#B88B53" fill-opacity="0.28"/>
+
+    <!-- Bingkai cincin rotan/kulit kanan (tebokan kecil / kempyang) -->
+    <ellipse cx="464" cy="228" rx="31" ry="74" fill="#3A1508" stroke="#1E0A03" stroke-width="4"/>
+    <ellipse cx="464" cy="228" rx="25" ry="67" fill="none" stroke="url(#kendangGold)" stroke-width="3"/>
+    <!-- Membran kulit sisi kanan -->
+    <ellipse cx="467" cy="228" rx="22" ry="60" fill="url(#kendangSkinR)" stroke="#7A4F26" stroke-width="2.5"/>
+    <!-- Lingkaran tengah tabuh tak -->
+    <ellipse cx="467" cy="228" rx="12" ry="34" fill="none" stroke="#8C5D30" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>
+    <ellipse cx="467" cy="228" rx="6" ry="15" fill="#A67A40" fill-opacity="0.28"/>
+  </g>
+</svg>

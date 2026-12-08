@@ -1,0 +1,201 @@
+[
+  {
+    "id": "suwe-ora-jamu",
+    "judul": "Suwe Ora Jamu",
+    "subjudul": "Lagu Daerah Jawa Tengah • Lembut & Akrab",
+    "laras": "pelog",
+    "tingkat": "Mudah",
+    "frasa": [
+      {
+        "lirik": "Suwe ora jamu...",
+        "notasi": ["3", "5", "6", "5", "3", "1"]
+      },
+      {
+        "lirik": "Jamu godhong telo...",
+        "notasi": ["1", "2", "3", "5", "3", "2", "1"]
+      },
+      {
+        "lirik": "Suwe ora ketemu...",
+        "notasi": ["3", "5", "6", "5", "3", "1"]
+      },
+      {
+        "lirik": "Ketemu pisan gawe gelo...",
+        "notasi": ["2", "3", "5", "6", "5", "3", "2", "1"]
+      }
+    ]
+  },
+  {
+    "id": "gundhul-pacul",
+    "judul": "Gundhul-Gundhul Pacul",
+    "subjudul": "Tembang Dolanan • Ceria & Ikonik",
+    "laras": "pelog",
+    "tingkat": "Mudah",
+    "frasa": [
+      {
+        "lirik": "Gundhul-gundhul pacul-cul...",
+        "notasi": ["1", "3", "1", "3", "4", "5", "5"]
+      },
+      {
+        "lirik": "Gembelengan...",
+        "notasi": ["5", "4", "3", "4", "5"]
+      },
+      {
+        "lirik": "Nyunggi-nyunggi wakul-kul...",
+        "notasi": ["1", "3", "1", "3", "4", "5", "5"]
+      },
+      {
+        "lirik": "Wakul ngglimpang...",
+        "notasi": ["5", "4", "3", "1"]
+      },
+      {
+        "lirik": "Segane dadi sak ratan...",
+        "notasi": ["3", "4", "5", "3", "1"]
+      }
+    ]
+  },
+  {
+    "id": "lir-ilir",
+    "judul": "Lir-Ilir",
+    "subjudul": "Tembang Klasik Jawa • Penuh Makna",
+    "laras": "pelog",
+    "tingkat": "Sedang",
+    "frasa": [
+      {
+        "lirik": "Lir-ilir, lir-ilir...",
+        "notasi": ["2", "3", "5", "5", "2", "3", "5", "5"]
+      },
+      {
+        "lirik": "Tandure wus sumilir...",
+        "notasi": ["6", "5", "3", "2", "1", "2", "3"]
+      },
+      {
+        "lirik": "Tak ijo royo-royo...",
+        "notasi": ["5", "6", "5", "3", "2", "1", "2"]
+      },
+      {
+        "lirik": "Tak sengguh temanten anyar...",
+        "notasi": ["3", "5", "3", "2", "1", "2", "1"]
+      }
+    ]
+  },
+  {
+    "id": "gambang-suling",
+    "judul": "Gambang Suling",
+    "subjudul": "Karya Ki Nartosabdo • Melodi Ekspresif",
+    "laras": "pelog",
+    "tingkat": "Sedang",
+    "frasa": [
+      {
+        "lirik": "Gambang suling ngumandhang swarane...",
+        "notasi": ["5", "6", "5", "3", "2", "3", "5", "6", "5"]
+      },
+      {
+        "lirik": "Thulat-thulit kepenak unine...",
+        "notasi": ["3", "5", "6", "5", "3", "2", "1", "2", "3"]
+      },
+      {
+        "lirik": "Unine mung nrenyuhake...",
+        "notasi": ["5", "6", "7", "6", "5", "3", "5"]
+      },
+      {
+        "lirik": "Bareng lan kentrung ketipung suling...",
+        "notasi": ["3", "2", "1", "2", "3", "5", "3", "2", "1"]
+      }
+    ]
+  },
+  {
+    "id": "cublak-suweng",
+    "judul": "Cublak-Cublak Suweng",
+    "subjudul": "Tembang Dolanan Anak • Riang",
+    "laras": "slendro",
+    "tingkat": "Mudah",
+    "frasa": [
+      {
+        "lirik": "Cublak-cublak suweng...",
+        "notasi": ["3", "5", "3", "2", "1", "2"]
+      },
+      {
+        "lirik": "Suwenge ting gelenter...",
+        "notasi": ["3", "5", "6", "5", "3", "2", "1"]
+      },
+      {
+        "lirik": "Mambu ketundhung gudel...",
+        "notasi": ["2", "3", "5", "3", "2", "1", ".6"]
+      },
+      {
+        "lirik": "Pak empo lera-lere...",
+        "notasi": ["1", "2", "3", "5", "6", "5", "3"]
+      },
+      {
+        "lirik": "Sapa ngguyu ndhelikkake...",
+        "notasi": ["5", "6", ".1", "6", "5", "3", "2", "1"]
+      }
+    ]
+  },
+  {
+    "id": "padhang-bulan",
+    "judul": "Padhang Bulan",
+    "subjudul": "Tembang Dolanan • Tempo Santai",
+    "laras": "slendro",
+    "tingkat": "Mudah",
+    "frasa": [
+      {
+        "lirik": "Yo prakanca dolanan ing njaba...",
+        "notasi": ["3", "5", "6", "5", "3", "2", "1", "2", "3"]
+      },
+      {
+        "lirik": "Padhang bulan padhange kaya rina...",
+        "notasi": ["5", "6", ".1", "6", "5", "3", "5", "6", "5"]
+      },
+      {
+        "lirik": "Rembulane kang ngawe-awe...",
+        "notasi": ["3", "5", "6", "5", "3", "2", "1", "2"]
+      },
+      {
+        "lirik": "Ngelingake aja padha turu sore...",
+        "notasi": ["3", "5", "6", "5", "3", "2", "1", ".6", "1"]
+      }
+    ]
+  },
+  {
+    "id": "lancaran-ricik",
+    "judul": "Lancaran Ricik-Ricik",
+    "subjudul": "Gending Balungan Gamelan Jawa",
+    "laras": "slendro",
+    "tingkat": "Sedang",
+    "frasa": [
+      {
+        "lirik": "Gatra 1 (Pembuka)",
+        "notasi": ["3", "5", "6", "5"]
+      },
+      {
+        "lirik": "Gatra 2",
+        "notasi": ["3", "2", "1", "2"]
+      },
+      {
+        "lirik": "Gatra 3",
+        "notasi": ["3", "5", "6", "5"]
+      },
+      {
+        "lirik": "Gatra 4",
+        "notasi": ["3", "2", "1", ".6"]
+      },
+      {
+        "lirik": "Gatra 5 (Peralihan)",
+        "notasi": ["1", "2", "3", "5"]
+      },
+      {
+        "lirik": "Gatra 6",
+        "notasi": ["6", "5", "3", "2"]
+      },
+      {
+        "lirik": "Gatra 7",
+        "notasi": ["1", "2", "3", "2"]
+      },
+      {
+        "lirik": "Gatra 8 (Gongan)",
+        "notasi": ["1", ".6", "1", "2"]
+      }
+    ]
+  }
+]

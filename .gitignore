@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+.env
+.backup-pra-redesign/
+.impeccable/
+JAWAA/
+reference.mp4
+referencee.gif
+graphify-out/
+.env
