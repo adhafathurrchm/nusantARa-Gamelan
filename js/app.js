@@ -4,7 +4,7 @@
 
 import { simpanDanPindahFokusModal, kembalikanFokusModal } from './modalAkses.js';
 import { inisialisasiAudio, muatAudio, mainkanAudio } from './mesinAudio.js';
-import { inisialisasiPelacak, hentikanPelacak, kirimFrameVideoKePekerja, isPelacakSibuk } from './pelacakTangan.js';
+import { inisialisasiPelacak, hentikanPelacak, kirimFrameVideoKePekerja, isPelacakSibuk } from './pelacakTangan.js?v=ios2';
 import { inisialisasiNavigasi } from './navigasiUtama.js';
 import { deteksiDwell, resetEMA } from './logikaHitbox.js';
 import { mulaiKamera, hentikanKamera, inisialisasiMindAR, bersihkanMindAR, jedaMindAR, lanjutkanMindAR } from './mesinMindAR.js';
@@ -42,6 +42,7 @@ const tombolPilihLaras = document.querySelectorAll('.tombol-pilih-laras');
 let arBerjalan = false;
 let daftarTangan = [];
 let pelacakGagal = false;
+let pesanErrorPelacak = '';
 let idRenderLoop = null;
 let waktuVideoTerakhir = -1;
 let canvasSudahBersih = true;
@@ -101,6 +102,9 @@ function perbaruiIndikatorHUD() {
     }
 
     if (peringatanPelacak) {
+        if (pelacakGagal) {
+            peringatanPelacak.textContent = `Pelacak tangan gagal dimuat${pesanErrorPelacak ? ` (${pesanErrorPelacak})` : ''}. Periksa koneksi lalu muat ulang halaman.`;
+        }
         peringatanPelacak.classList.toggle('hidden', !pelacakGagal);
     }
 }
@@ -1023,6 +1027,7 @@ export async function mulaiAR() {
     daftarTangan = [];
     daftarRiak = [];
     pelacakGagal = false;
+    pesanErrorPelacak = '';
     perbaruiIndikatorHUD();
 
     try {
@@ -1043,7 +1048,10 @@ export async function mulaiAR() {
         teksStatus.textContent = "Menginisialisasi AI Pelacak Tangan...";
         const pelacakSiap = await new Promise((resolve) => {
             inisialisasiPelacak(
-                (sukses) => resolve(Boolean(sukses)),
+                (sukses, detailError) => {
+                    pesanErrorPelacak = sukses ? '' : (detailError || '');
+                    resolve(Boolean(sukses));
+                },
                 (hasilTangan) => {
                     daftarTangan = hasilTangan || [];
                     perbaruiIndikatorHUD();
@@ -1082,6 +1090,7 @@ export function berhentiAR() {
         timerPukul = null;
     }
     pelacakGagal = false;
+    pesanErrorPelacak = '';
     waktuVideoTerakhir = -1;
     canvasSudahBersih = true;
     keluarLagu();

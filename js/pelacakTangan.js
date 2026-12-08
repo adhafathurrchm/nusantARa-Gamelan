@@ -7,6 +7,8 @@ const isIOS = typeof navigator !== 'undefined' && (
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 );
 
+const URL_BUNDLE_CDN_14 = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
+const URL_WASM_CDN_14 = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
 const URL_BUNDLE_CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/vision_bundle.mjs';
 const URL_WASM_CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/wasm';
 const URL_MODEL_CDN = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
@@ -57,52 +59,71 @@ export function hentikanPelacak() {
     daftarTanganSebelumnya = [];
 }
 
-async function muatVisionMainThread() {
-    const urlBundleLokal = new URL('../aset/mediapipe/vision_bundle.mjs', import.meta.url).href;
-    const urlWasmLokal = new URL('../aset/mediapipe/wasm', import.meta.url).href;
-
+function bersihkanGlobalWasm() {
     try {
-        const modul = await import(urlBundleLokal);
-        const vision = await modul.FilesetResolver.forVisionTasks(urlWasmLokal);
-        return { HandLandmarker: modul.HandLandmarker, vision };
-    } catch (errLokal) {
-        console.warn("Bundle MediaPipe lokal gagal di main thread, mencoba CDN:", errLokal);
-        const modul = await import(URL_BUNDLE_CDN);
-        const vision = await modul.FilesetResolver.forVisionTasks(URL_WASM_CDN);
-        return { HandLandmarker: modul.HandLandmarker, vision };
-    }
+        self.ModuleFactory = undefined;
+        self.Module = undefined;
+    } catch (_) {}
 }
 
 async function inisialisasiPelacakMainThread(onSiap, sesiId) {
     try {
-        const { HandLandmarker, vision } = await muatVisionMainThread();
-        if (sesiId !== sesiPelacakId) return;
-
+        const urlBundleLokal = new URL('../aset/mediapipe/vision_bundle.mjs', import.meta.url).href;
+        const urlWasmLokal = new URL('../aset/mediapipe/wasm', import.meta.url).href;
         const urlModelLokal = new URL('../aset/mediapipe/hand_landmarker.task', import.meta.url).href;
+
+        const daftarSumber = isIOS
+            ? [
+                { nama: 'cdn-0.10.14', bundleUrl: URL_BUNDLE_CDN_14, wasmUrl: URL_WASM_CDN_14 },
+                { nama: 'lokal', bundleUrl: urlBundleLokal, wasmUrl: urlWasmLokal },
+                { nama: 'cdn-0.10.3', bundleUrl: URL_BUNDLE_CDN, wasmUrl: URL_WASM_CDN }
+            ]
+            : [
+                { nama: 'lokal', bundleUrl: urlBundleLokal, wasmUrl: urlWasmLokal },
+                { nama: 'cdn-0.10.14', bundleUrl: URL_BUNDLE_CDN_14, wasmUrl: URL_WASM_CDN_14 },
+                { nama: 'cdn-0.10.3', bundleUrl: URL_BUNDLE_CDN, wasmUrl: URL_WASM_CDN }
+            ];
+
         const urutanDelegate = isIOS ? ['CPU', 'GPU'] : ['GPU', 'CPU'];
         const daftarModel = [urlModelLokal, URL_MODEL_CDN];
 
         let instansi = null;
         let errorTerakhir = null;
 
-        for (const modelAssetPath of daftarModel) {
-            for (const delegate of urutanDelegate) {
+        for (const sumber of daftarSumber) {
+            if (sesiId !== sesiPelacakId) return;
+            try {
+                const modul = await import(sumber.bundleUrl);
                 if (sesiId !== sesiPelacakId) return;
-                try {
-                    instansi = await HandLandmarker.createFromOptions(vision, {
-                        baseOptions: { modelAssetPath, delegate },
-                        runningMode: 'VIDEO',
-                        numHands: 2,
-                        minHandDetectionConfidence: 0.45,
-                        minHandPresenceConfidence: 0.45,
-                        minTrackingConfidence: 0.45
-                    });
-                    console.log(`MediaPipe Main-Thread berhasil diinisialisasi (delegate: ${delegate}).`);
-                    break;
-                } catch (err) {
-                    errorTerakhir = err;
-                    console.warn(`MediaPipe Main-Thread gagal dengan delegate ${delegate}:`, err);
+
+                const vision = await modul.FilesetResolver.forVisionTasks(sumber.wasmUrl);
+                if (sesiId !== sesiPelacakId) return;
+
+                for (const modelAssetPath of daftarModel) {
+                    for (const delegate of urutanDelegate) {
+                        if (sesiId !== sesiPelacakId) return;
+                        bersihkanGlobalWasm();
+                        try {
+                            instansi = await modul.HandLandmarker.createFromOptions(vision, {
+                                baseOptions: { modelAssetPath, delegate },
+                                runningMode: 'VIDEO',
+                                numHands: 2,
+                                minHandDetectionConfidence: 0.45,
+                                minHandPresenceConfidence: 0.45,
+                                minTrackingConfidence: 0.45
+                            });
+                            console.log(`MediaPipe Main-Thread berhasil (${sumber.nama}, delegate: ${delegate}).`);
+                            break;
+                        } catch (errCreate) {
+                            errorTerakhir = errCreate;
+                            console.warn(`MediaPipe Main-Thread gagal (${sumber.nama}, ${delegate}):`, errCreate);
+                        }
+                    }
+                    if (instansi) break;
                 }
+            } catch (errSumber) {
+                errorTerakhir = errSumber;
+                console.warn(`Sumber MediaPipe ${sumber.nama} gagal dimuat:`, errSumber);
             }
             if (instansi) break;
         }
@@ -124,7 +145,8 @@ async function inisialisasiPelacakMainThread(onSiap, sesiId) {
         console.error("Inisialisasi MediaPipe Main-Thread gagal total:", err);
         modeMainThread = false;
         pelacakMainThread = null;
-        if (onSiap) onSiap(false);
+        const ringkasError = (err?.message || String(err || 'unknown')).slice(0, 100);
+        if (onSiap) onSiap(false, ringkasError);
     }
 }
 
