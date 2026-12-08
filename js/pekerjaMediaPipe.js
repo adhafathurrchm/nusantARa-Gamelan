@@ -5,6 +5,7 @@
 
 let pelacakTangan;
 let siap = false;
+let timestampTerakhir = 0;
 
 async function inisialisasiMediaPipe() {
     // Fungsi pembantu untuk mencoba inisialisasi GPU, jika gagal otomatis turun ke CPU
@@ -63,7 +64,8 @@ self.onmessage = (event) => {
     const pesan = event.data;
     if (pesan.tipe === 'PROSES_FRAME') {
         const frameBitmap = pesan.frame;
-        const timestamp = pesan.timestamp;
+        const timestamp = Math.max(timestampTerakhir + 1, Math.round(pesan.timestamp || performance.now()));
+        timestampTerakhir = timestamp;
         
         try {
             const hasil = pelacakTangan.detectForVideo(frameBitmap, timestamp);
